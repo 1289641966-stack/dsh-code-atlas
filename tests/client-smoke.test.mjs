@@ -350,7 +350,7 @@ const iconEl = test.CodeAtlasIcon({ size: 20 });
 assert.equal(iconEl.type, 'svg');
 assert.equal(iconEl.props.width, 20);
 
-// ── persistence: host + local, then fallback to local only ──
+// ── persistence: Host is the only store; no browser copy is written ──
 win.localStorage = makeLocalStorage();
 hostStore.clear();
 const stored = await test.saveReportRecord(report);
@@ -364,10 +364,26 @@ assert.equal(loaded.length, 0);
 
 hostEnabled = false;
 const storedOffline = await test.saveReportRecord(report);
-assert.equal(storedOffline, 'browser');
+assert.equal(storedOffline, 'none');
 loaded = await test.loadSavedRecords();
-assert.equal(loaded.length, 1);
+assert.equal(loaded.length, 0);
+assert.equal(win.localStorage._map.size, 0, 'failed Host save must not fall back to browser storage');
 hostEnabled = true;
+
+// Old browser-only copies and tombstones move to the Host, then disappear.
+win.localStorage = makeLocalStorage();
+hostStore.clear();
+win.localStorage.setItem('dsh.code-atlas.0b9e4e01.analyses.v1', JSON.stringify([report]));
+win.localStorage.setItem('dsh.code-atlas.0b9e4e01.deleted.v1', JSON.stringify(['gone']));
+hostStore.set('gone', { ...report, id: 'gone' });
+win.localStorage.setItem('dsh.code-atlas.0b9e4e01.ai.v1', '0');
+win.localStorage.setItem('dsh.code-atlas.0b9e4e01.last.v1', report.id);
+loaded = await test.loadSavedRecords();
+assert.equal(hostStore.has(report.id), true, 'legacy browser report was migrated');
+assert.equal(hostStore.has('gone'), false, 'legacy browser tombstones were migrated');
+assert.equal(win.localStorage._map.size, 0, 'legacy keys are erased after migration');
+assert.ok(loaded.some(item => item.id === report.id));
+hostStore.clear();
 
 // ── zip reader: build a ZIP with deflate + unicode name + skipped files ──
 const crcTable = new Uint32Array(256);
@@ -439,7 +455,7 @@ async function waitFor(check, label) {
   throw new Error('timed out waiting for ' + label);
 }
 win.localStorage = makeLocalStorage();
-win.localStorage.setItem('dsh.code-atlas.0b9e4e01.ai.v1', '0');
+test.writeAiEnabled(false);
 hostStore.clear();
 hostEnabled = true;
 let flow = render(test.CodeAtlasPage, { t, onBack() {} });
@@ -457,7 +473,7 @@ await waitFor(() => pageCtx.slots[7] && pageCtx.slots[7].where === 'host', 'host
 assert.equal(pageCtx.slots[1].overview.entryPoints[0].path, 'src/index.js');
 assert.ok(pageCtx.slots[3].some(r => r.kind === 'project'));
 assert.ok(hostStore.has(pageCtx.slots[1].id), 'report was stored through the fake host route');
-assert.equal(win.localStorage.getItem('dsh.code-atlas.0b9e4e01.last.v1'), pageCtx.slots[1].id);
+assert.equal(test.readLastReportId(), pageCtx.slots[1].id);
 flow = rerender(test.CodeAtlasPage, { t, onBack() {} }, pageCtx);
 assert.match(flow.text, /项目全貌图/);
 
@@ -476,7 +492,7 @@ flow = rerender(test.CodeAtlasPage, { t, onBack() {} }, pageCtx);
 assert.match(flow.text, /逐行解释/);
 assert.match(flow.text, /已保存在本机/);
 assert.ok(hostStore.has(pageCtx.slots[2].id));
-assert.ok(win.localStorage.getItem('dsh.code-atlas.0b9e4e01.analyses.v1').includes(pageCtx.slots[2].id));
+assert.equal(win.localStorage._map.size, 0, 'successful page saves leave no browser-stored data');
 const snippetId = pageCtx.slots[2].id;
 
 pageCtx.slots[0] = 'saved';
@@ -507,7 +523,9 @@ assert.match(barView.text, /测试不可用/);
 assert.match(barView.text, /不会把代码发送给模型/);
 
 win.localStorage = makeLocalStorage();
-assert.equal(test.readAiEnabled(), true, 'AI is the default');
+assert.equal(test.readAiEnabled(), false);
+test.writeAiEnabled(true);
+assert.equal(test.readAiEnabled(), true, 'AI can be enabled again');
 test.writeAiEnabled(false);
 assert.equal(test.readAiEnabled(), false);
 test.writeAiEnabled(true);

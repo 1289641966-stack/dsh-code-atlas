@@ -496,6 +496,9 @@ function isSavedRecord(x) {
   return Boolean(x) && typeof x === 'object' && typeof x.id === 'string' && (x.kind === 'project' || x.kind === 'snippet');
 }
 
+let lastReportId = '';
+let aiEnabledPreference = true;
+
 function readLocalSaved() {
   try {
     const raw = window.localStorage.getItem(LOCAL_KEY);
@@ -503,23 +506,6 @@ function readLocalSaved() {
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter(isSavedRecord) : [];
   } catch { return []; }
-}
-
-function writeLocalSaved(list) {
-  try {
-    let items = list.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, MAX_LOCAL_RECORDS);
-    while (items.length) {
-      try {
-        window.localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
-        return true;
-      } catch (_quota) {
-        if (items.length === 1) break;
-        items = items.slice(0, -1);
-      }
-    }
-    try { window.localStorage.removeItem(LOCAL_KEY); } catch { /* ignore */ }
-    return false;
-  } catch { return false; }
 }
 
 function mergeSavedRecords(a, b) {
@@ -553,62 +539,61 @@ async function loadSavedRecords() {
   const local = readLocalSaved();
   const deleted = new Set(readLocalDeleted());
   let host = [];
+  let hostReachable = false;
   try {
     const reply = await localRoute('GET');
-    if (reply && Array.isArray(reply.items)) host = reply.items.filter(isSavedRecord);
-  } catch { /* host store unavailable: browser storage still works */ }
-  const merged = mergeSavedRecords(local.filter(x => !deleted.has(x.id)), host.filter(x => !deleted.has(x.id)));
-  if (host.length) writeLocalSaved(merged);
+    if (reply && Array.isArray(reply.items)) {
+      host = reply.items.filter(isSavedRecord);
+      hostReachable = true;
+    }
+  } catch { /* host store unavailable: leave any legacy browser copy untouched for a later retry */ }
+  const allowedLocal = local.filter(x => !deleted.has(x.id));
+  const merged = mergeSavedRecords(allowedLocal, host.filter(x => !deleted.has(x.id))).slice(0, MAX_SAVED_RECORDS);
+  if (!hostReachable) return merged;
+
+  // Migrate the old browser-storage copies into the Host store. Once the
+  // Host is authoritative, erase every legacy key so uninstall leaves nothing.
+  let migrated = true;
+  const hostById = new Map(host.map(item => [item.id, item]));
+  for (const id of deleted) {
+    const reply = await localRoute('DELETE', '?id=' + encodeURIComponent(id));
+    if (!reply || reply.ok !== true) migrated = false;
+  }
+  for (const item of allowedLocal) {
+    const previous = hostById.get(item.id);
+    if (previous && (previous.updatedAt || 0) >= (item.updatedAt || 0)) continue;
+    const reply = await localRoute('POST', '', { record: item });
+    if (reply && reply.ok === true) hostById.set(item.id, item);
+    else migrated = false;
+  }
+  if (migrated) clearLegacyBrowserKeys();
   return merged;
 }
 
 async function saveReportRecord(record) {
-  writeLocalDeleted(readLocalDeleted().filter(id => id !== record.id));
-  const merged = mergeSavedRecords(readLocalSaved(), [record]);
-  const localOk = writeLocalSaved(merged);
-  let hostOk = false;
-  try {
-    const reply = await localRoute('POST', '', { record });
-    hostOk = Boolean(reply && reply.ok);
-  } catch { hostOk = false; }
-  return hostOk ? 'host' : localOk ? 'browser' : 'none';
+  const reply = await localRoute('POST', '', { record }).catch(() => null);
+  return reply && reply.ok === true ? 'host' : 'none';
 }
 
 async function deleteReportRecord(id) {
-  const local = readLocalSaved().filter(x => x.id !== id);
-  const localOk = writeLocalSaved(local);
-  let hostOk = false;
-  try {
-    const reply = await localRoute('DELETE', '?id=' + encodeURIComponent(id));
-    hostOk = Boolean(reply && reply.ok);
-  } catch { /* host store unavailable: remember a local deletion marker below */ }
-  if (!hostOk) {
-    // If the host cannot be reached, do not let its stale copy come back on the
-    // next page load. A local fallback still honors the owner's deletion.
-    if (localOk) writeLocalDeleted([...new Set([...readLocalDeleted(), id])].slice(-100));
-    return localOk ? 'browser' : 'none';
-  }
-  writeLocalDeleted(readLocalDeleted().filter(x => x !== id));
-  return 'host';
+  const reply = await localRoute('DELETE', '?id=' + encodeURIComponent(id)).catch(() => null);
+  return reply && reply.ok === true ? 'host' : 'none';
 }
 
 function rememberLastReport(id) {
-  try {
-    if (id) window.localStorage.setItem(LAST_KEY, id);
-    else window.localStorage.removeItem(LAST_KEY);
-  } catch { /* ignore */ }
+  lastReportId = id || '';
 }
 
 function readLastReportId() {
-  try { return window.localStorage.getItem(LAST_KEY) || ''; } catch { return ''; }
+  return lastReportId;
 }
 
 function readAiEnabled() {
-  try { return window.localStorage.getItem(AI_KEY) !== '0'; } catch { return true; }
+  return aiEnabledPreference;
 }
 
 function writeAiEnabled(enabled) {
-  try { window.localStorage.setItem(AI_KEY, enabled ? '1' : '0'); } catch { /* the in-memory choice still works */ }
+  aiEnabledPreference = Boolean(enabled);
 }
 
 async function fetchAiStatus() {
@@ -661,11 +646,10 @@ function readLocalDeleted() {
   } catch { return []; }
 }
 
-function writeLocalDeleted(ids) {
-  try {
-    if (ids.length) window.localStorage.setItem(DELETED_KEY, JSON.stringify(ids));
-    else window.localStorage.removeItem(DELETED_KEY);
-  } catch { /* ignore */ }
+function clearLegacyBrowserKeys() {
+  for (const key of [LOCAL_KEY, LAST_KEY, DELETED_KEY, AI_KEY]) {
+    try { window.localStorage.removeItem(key); } catch { /* storage unavailable */ }
+  }
 }
 
 // ───────────────────────────── ZIP reader (browser only) ─────────────────────────────
@@ -1995,12 +1979,17 @@ button.ca-linkchip:focus-visible { outline: 2px solid var(--ca-brand); outline-o
 .ca-ai-page-evidence { padding-top: 8px; border-top: 1px solid var(--ca-line); }
 `;
 
+// On load, move any old browser-stored analyses and tombstones to the Host.
+// This also removes the legacy keys after a successful migration.
+void loadSavedRecords().catch(() => {});
+
 export function createClientPlugin() {
   return {
     inject: ['slots', 'locale', 'layout', 'sidebarRight', 'sidebarRightTabs'],
     apply(ctx) {
       const t = ctx.locale.bind(NS);
       ctx.effect(() => ctx.locale.register(NS, DICT), 'code-atlas: dictionaries');
+      ctx.effect(() => () => clearLegacyBrowserKeys(), 'code-atlas: clear legacy browser data on unload');
       const Page = (props) => h(CodeAtlasPage, Object.assign({}, props, { onBack: () => ctx.layout.selectPanel(null) }));
       const RightbarPage = (props) => {
         const tabInfo = typeof props.useTabInfo === 'function' ? props.useTabInfo() : null;
@@ -2050,5 +2039,5 @@ export const __clientTest = {
   OverviewDiagram, ModuleCard, CodeAtlasIcon, createClientPlugin,
   AiModeBar, AiBriefing, AiReportNote, readAiEnabled, writeAiEnabled, fetchAiStatus, interpretWithAi,
   ingestFileList, readZipArchive, loadSavedRecords, saveReportRecord, deleteReportRecord,
-  mergeSavedRecords, readLocalSaved, writeLocalSaved,
+  mergeSavedRecords, readLocalSaved, readLastReportId,
 };

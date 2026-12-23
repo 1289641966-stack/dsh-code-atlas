@@ -11,6 +11,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { AI_ROUTE, createAiHandler } from './lib/ai.js';
+import { trackNativeUninstall, removeOwnedPath } from './lib/uninstall.js';
 
 export const inject = ['webServer'];
 
@@ -35,6 +36,10 @@ function enqueue(task) {
   const run = queue.then(task, task);
   queue = run.then(() => undefined, () => undefined);
   return run;
+}
+
+async function flushPendingWrites() {
+  await queue;
 }
 
 function validRecord(record) {
@@ -188,10 +193,13 @@ function createRouteHandler(logger) {
 }
 
 /**
- * Register this bundle's private local analyses route. The effect owns the route
- * and removes it when the plugin unloads; saved analyses remain on disk.
+ * Register this bundle's private local analyses route. Normal unload (disable,
+ * reload or update) keeps saved analyses. A native plugin-detail uninstall is
+ * recognised from the plugin-manager events and removes the data directory
+ * after pending writes have settled.
  */
 export function apply(ctx) {
+  const cleanupOnUninstall = trackNativeUninstall(ctx, '@local/dsh-code-atlas');
   const handle = createRouteHandler(ctx.logger);
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
@@ -206,6 +214,12 @@ export function apply(ctx) {
     auth: 'required',
     handler: handleAi,
   }), 'code-atlas: AI interpretation route');
+
+  ctx.effect(() => async () => {
+    if (!cleanupOnUninstall()) return;
+    await flushPendingWrites();
+    await removeOwnedPath(dataDirectory());
+  }, 'code-atlas: remove local analyses on native uninstall');
 }
 
-export const __test = { ROUTE, AI_ROUTE, MAX_RECORDS, validRecord, readDataset, writeDataset, enqueue };
+export const __test = { ROUTE, AI_ROUTE, MAX_RECORDS, validRecord, readDataset, writeDataset, enqueue, flushPendingWrites };
