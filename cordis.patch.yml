@@ -1,0 +1,4 @@
+- insert:
+    - id: code-atlas
+      name: "@local/dsh-code-atlas"
+      config: {}

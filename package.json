@@ -1,0 +1,61 @@
+{
+  "name": "@local/dsh-code-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Code atlas: a local, plain-Chinese code-reading tool with a project overview map, module list, key functions, call paths, design intent, and line-by-line snippet explanations.",
+  "license": "MIT",
+  "author": "1289641966-stack",
+  "homepage": "https://github.com/1289641966-stack/dsh-code-atlas#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1289641966-stack/dsh-code-atlas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/1289641966-stack/dsh-code-atlas/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "code-reading",
+    "code-analysis",
+    "documentation"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/ai.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-isolation=none"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

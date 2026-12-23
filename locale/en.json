@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Code atlas",
+    "description": "A code-reading tool for people new to programming. Open Code atlas from the left sidebar or from its card on the right sidebar's start screen, then import a project ZIP, folder, or code file. A local index builds the overview map, file relations and call paths; with AI deep reading on by default, the DSH-configured model rewrites the overview, module and key-function notes, and writes an architecture blueprint, design intent and deep-dive pages in plain Chinese. Pasted code gets line-by-line explanations. AI can be switched off for fully local rule-based reading. With AI on, only the code needed for the request is sent to the configured DSH model provider; source files stay read-only, API keys are not stored by this plugin, and results stay on this machine. AI and rule-based readings can be wrong; check related files and source."
+  }
+}
