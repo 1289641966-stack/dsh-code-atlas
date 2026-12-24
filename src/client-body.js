@@ -418,6 +418,130 @@ const DICT = {
   },
 };
 
+// ───────────────────────────── conversation workspace copy ─────────────────────────────
+
+Object.assign(DICT.zh, {
+  'chat.brandSub': '代码全貌解读',
+  'chat.workspaceAria': '代码解读对话',
+  'chat.history': '历史记录',
+  'chat.historyAria': '打开已保存的解读历史，共 {count} 份',
+  'chat.historyEyebrow': '你的代码图书馆',
+  'chat.historyClose': '关闭历史记录',
+  'chat.historyOpen': '查看历史记录',
+  'chat.statusReady': 'AI 已连接',
+  'chat.statusLoading': '正在连接 AI',
+  'chat.statusUnavailable': 'AI 暂不可用',
+  'chat.statusLocal': '本机模式',
+  'chat.heroEyebrowAi': 'AI 已就绪 · 默认开启',
+  'chat.heroEyebrowLocal': '本机模式 · 隐私优先',
+  'chat.heroTitle': '读懂代码，从一次对话开始。',
+  'chat.heroSub': '把项目压缩包交给它，或贴下一段代码。Code Atlas 会先梳理结构，再由 AI 讲清架构与每一行逻辑。',
+  'chat.heroSubLocal': '把项目压缩包交给它，或贴下一段代码。Code Atlas 会在这台电脑上梳理结构，逐层讲清代码逻辑。',
+  'chat.starterProjectTitle': '解读一个项目',
+  'chat.starterProjectDesc': '拖入 ZIP 或源码文件夹，看懂整体架构',
+  'chat.starterSnippetTitle': '逐行解释代码',
+  'chat.starterSnippetDesc': '粘贴一段代码，把每一行都讲明白',
+  'chat.modeAria': '选择解读方式',
+  'chat.modeProject': '解读项目',
+  'chat.modeSnippet': '逐行解读',
+  'chat.composeProjectHint': 'ZIP · 文件夹 · 源码文件',
+  'chat.projectDrop': '拖入一个项目，或点击选择 ZIP',
+  'chat.projectDropHint': '也可以从本机选择文件夹或源码文件',
+  'chat.projectDropActive': '松手，开始读取项目',
+  'chat.projectTypes': '支持常见源码与文本文件，最多 400 个文件',
+  'chat.samplesLabel': '示例',
+  'chat.ai': 'AI 解读',
+  'chat.modelAria': '选择解读模型',
+  'chat.modelLoading': '正在获取模型…',
+  'chat.modelEmpty': '暂无可用模型',
+  'chat.modelDefault': '默认',
+  'chat.send': '开始解读',
+  'chat.sending': '解读中…',
+  'chat.addProject': '添加项目',
+  'chat.continue': '继续解读',
+  'chat.continueProject': '解读另一个项目',
+  'chat.continueSnippet': '粘贴新代码',
+  'chat.privacyOn': '提交后，所选代码会经 DSH 发送给模型提供方；源文件只读，结果保存在本机。',
+  'chat.privacyOff': '本机模式：代码不会发送给模型，只使用本机规则分析。',
+  'chat.privacyUnavailable': 'AI 当前不可用：提交后会先尝试连接，失败则仅在本机用规则生成基础报告。',
+  'chat.pendingReading': '正在读取项目文件…',
+  'chat.pendingProject': '正在解读这个项目',
+  'chat.pendingSnippet': '正在逐行解读这段代码',
+  'chat.byline': 'Code Atlas',
+  'chat.yourRequest': '你的请求',
+  'chat.snippetRequest': '请逐行解释这段代码，并告诉我它在做什么。',
+  'chat.projectRequest': '请帮我读懂这个项目：{title}',
+  'chat.attachmentCode': '{language} · {lines} 行',
+  'chat.attachmentProject': '项目源码',
+  'chat.pendingModel': '模型：{model}',
+  'chat.aiTag': 'AI 解读',
+  'chat.localTag': '本机规则',
+  'chat.historyHeading': '解读历史',
+  'chat.savedCount': '共 {count} 份',
+  'chat.drawerHint': '已保存的结果只在这台电脑上',
+});
+
+Object.assign(DICT.en, {
+  'chat.brandSub': 'Code reading studio',
+  'chat.workspaceAria': 'Code-reading conversation',
+  'chat.history': 'History',
+  'chat.historyAria': 'Open reading history, {count} saved',
+  'chat.historyEyebrow': 'Your code library',
+  'chat.historyClose': 'Close history',
+  'chat.historyOpen': 'Open history',
+  'chat.statusReady': 'AI connected',
+  'chat.statusLoading': 'Connecting to AI',
+  'chat.statusUnavailable': 'AI unavailable',
+  'chat.statusLocal': 'Local mode',
+  'chat.heroEyebrowAi': 'AI ready · on by default',
+  'chat.heroEyebrowLocal': 'Local mode · privacy first',
+  'chat.heroTitle': 'Understand code, one conversation at a time.',
+  'chat.heroSub': 'Drop in a project archive or paste a snippet. Code Atlas maps the structure first, then AI explains the architecture and the logic line by line.',
+  'chat.heroSubLocal': 'Drop in a project archive or paste a snippet. Code Atlas maps the structure on this computer and explains the logic layer by layer.',
+  'chat.starterProjectTitle': 'Read a project',
+  'chat.starterProjectDesc': 'Drop a ZIP or source folder to see the whole architecture',
+  'chat.starterSnippetTitle': 'Explain code line by line',
+  'chat.starterSnippetDesc': 'Paste a snippet and make every line clear',
+  'chat.modeAria': 'Choose how to read',
+  'chat.modeProject': 'Project',
+  'chat.modeSnippet': 'Code snippet',
+  'chat.composeProjectHint': 'ZIP · folder · source files',
+  'chat.projectDrop': 'Drop a project here, or choose a ZIP',
+  'chat.projectDropHint': 'You can also choose a folder or source files from this computer',
+  'chat.projectDropActive': 'Release to start reading the project',
+  'chat.projectTypes': 'Common source and text files, up to 400 files',
+  'chat.samplesLabel': 'Examples',
+  'chat.ai': 'AI reading',
+  'chat.modelAria': 'Choose the reading model',
+  'chat.modelLoading': 'Loading models…',
+  'chat.modelEmpty': 'No models available',
+  'chat.modelDefault': 'Default',
+  'chat.send': 'Start reading',
+  'chat.sending': 'Reading…',
+  'chat.addProject': 'Add project',
+  'chat.continue': 'Continue with',
+  'chat.continueProject': 'Another project',
+  'chat.continueSnippet': 'New code',
+  'chat.privacyOn': 'On submit, the selected code is sent to the model provider through DSH. Source files stay read-only and results stay on this computer.',
+  'chat.privacyOff': 'Local mode: code is never sent to a model; only local rules are used.',
+  'chat.privacyUnavailable': 'AI is currently unavailable: submission will try to connect, then fall back to local rules if it cannot.',
+  'chat.pendingReading': 'Opening the project files…',
+  'chat.pendingProject': 'Reading this project',
+  'chat.pendingSnippet': 'Explaining this code line by line',
+  'chat.byline': 'Code Atlas',
+  'chat.yourRequest': 'Your request',
+  'chat.snippetRequest': 'Explain this code line by line and tell me what it does.',
+  'chat.projectRequest': 'Help me understand this project: {title}',
+  'chat.attachmentCode': '{language} · {lines} lines',
+  'chat.attachmentProject': 'Project source',
+  'chat.pendingModel': 'Model: {model}',
+  'chat.aiTag': 'AI reading',
+  'chat.localTag': 'Local rules',
+  'chat.historyHeading': 'Reading history',
+  'chat.savedCount': '{count} saved',
+  'chat.drawerHint': 'Saved results live on this computer only',
+});
+
 // ───────────────────────────── tiny UI icons ─────────────────────────────
 
 function svgIcon(size, children) {
@@ -430,10 +554,18 @@ function svgIcon(size, children) {
 
 function IconArrowLeft() { return svgIcon(15, [h('path', { key: 'a', d: 'M19 12H5M11 18l-6-6 6-6' })]); }
 function IconShield() { return svgIcon(15, [h('path', { key: 'a', d: 'M12 3 5 6v5c0 4.2 2.9 7.8 7 9 4.1-1.2 7-4.8 7-9V6l-7-3Z' }), h('path', { key: 'b', d: 'm9 12 2 2 4-4' })]); }
-function IconUpload() { return svgIcon(30, [h('path', { key: 'a', d: 'M12 16V4M7 9l5-5 5 5' }), h('path', { key: 'b', d: 'M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2' })]); }
+function IconUpload({ size } = {}) { return svgIcon(size || 30, [h('path', { key: 'a', d: 'M12 16V4M7 9l5-5 5 5' }), h('path', { key: 'b', d: 'M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2' })]); }
 function IconFolder() { return svgIcon(16, [h('path', { key: 'a', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' })]); }
 function IconFile() { return svgIcon(16, [h('path', { key: 'a', d: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z' }), h('path', { key: 'b', d: 'M14 3v6h6M8 13h8M8 17h5' })]); }
 function IconText() { return svgIcon(16, [h('path', { key: 'a', d: 'M5 5h14M12 5v14M8 19h8' })]); }
+function IconSparkles({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M11 3.5l1.7 4.3 4.3 1.7-4.3 1.7L11 15.5l-1.7-4.3L5 9.5l4.3-1.7L11 3.5Z' }), h('path', { key: 'b', d: 'M18.5 14l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z' })]); }
+function IconArrowUp({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M12 19V5M6 11l6-6 6 6' })]); }
+function IconPlus({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M12 5v14M5 12h14' })]); }
+function IconCode({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4l-3 16' })]); }
+function IconHistory({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5' }), h('path', { key: 'b', d: 'M3.5 3.5v5h5M12 7.5v5l3.2 1.8' })]); }
+function IconClose({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M6 6l12 12M18 6 6 18' })]); }
+function IconArrowRight({ size }) { return svgIcon(size || 16, [h('path', { key: 'a', d: 'M5 12h14M13 6l6 6-6 6' })]); }
+function IconChevronDown({ size }) { return svgIcon(size || 12, [h('path', { key: 'a', d: 'm6 9 6 6 6-6' })]); }
 
 function AtlasGlyph({ size }) {
   const s = size || 20;
@@ -498,6 +630,7 @@ function isSavedRecord(x) {
 
 let lastReportId = '';
 let aiEnabledPreference = true;
+let aiModelPreference = null;
 
 function readLocalSaved() {
   try {
@@ -596,10 +729,20 @@ function writeAiEnabled(enabled) {
   aiEnabledPreference = Boolean(enabled);
 }
 
+function readAiModelPreference() {
+  return aiModelPreference ? { provider: aiModelPreference.provider, model: aiModelPreference.model } : null;
+}
+
+function writeAiModelPreference(selection) {
+  aiModelPreference = selection && typeof selection.provider === 'string' && typeof selection.model === 'string'
+    ? { provider: selection.provider, model: selection.model }
+    : null;
+}
+
 async function fetchAiStatus() {
   if (typeof fetch !== 'function') return { available: false, reason: '浏览器不支持网络请求。' };
   const controller = new AbortController();
-  const timer = setTimeout(() => { try { controller.abort(); } catch { /* ignore */ } }, 6000);
+  const timer = setTimeout(() => { try { controller.abort(); } catch { /* ignore */ } }, 15000);
   try {
     const response = await fetch(AI_ROUTE, { method: 'GET', credentials: 'same-origin', headers: { accept: 'application/json' }, signal: controller.signal });
     let data = null;
@@ -1031,6 +1174,77 @@ function ModuleCard({ m, t, onPickModule, onPickEvidence }) {
 
 // ───────────────────────────── AI controls and Zread-style briefing ─────────────────────────────
 
+function aiModelKey(selection) {
+  return selection ? JSON.stringify([selection.provider, selection.model]) : '';
+}
+
+function parseAiModelKey(value) {
+  try {
+    const parsed = JSON.parse(String(value || ''));
+    return Array.isArray(parsed) && parsed.length === 2 && typeof parsed[0] === 'string' && typeof parsed[1] === 'string'
+      ? { provider: parsed[0], model: parsed[1] } : null;
+  } catch { return null; }
+}
+
+function aiModelChoices(status) {
+  if (!status) return [];
+  const rows = [];
+  const seen = new Set();
+  const add = (entry) => {
+    if (!entry || typeof entry.provider !== 'string' || typeof entry.model !== 'string' || !entry.provider || !entry.model) return;
+    const key = aiModelKey(entry);
+    if (seen.has(key)) return;
+    seen.add(key);
+    rows.push({
+      provider: entry.provider,
+      providerName: String(entry.providerName || entry.provider),
+      model: entry.model,
+      name: String(entry.name || entry.model),
+      description: String(entry.description || ''),
+      badge: String(entry.badge || ''),
+      default: Boolean(entry.default),
+    });
+  };
+  if (Array.isArray(status.models)) status.models.forEach(add);
+  if (status.available && status.provider && status.model) {
+    if (!seen.has(aiModelKey(status))) add({ provider: status.provider, providerName: status.provider, model: status.model, name: status.model, default: true });
+  }
+  return rows;
+}
+
+function resolveAiModel(status, preference) {
+  const choices = aiModelChoices(status);
+  if (preference) {
+    const wanted = aiModelKey(preference);
+    const found = choices.find(item => aiModelKey(item) === wanted);
+    if (found) return { provider: found.provider, model: found.model };
+  }
+  if (status && status.available && status.provider && status.model) return { provider: status.provider, model: status.model };
+  const fallback = choices.find(item => item.default) || choices[0];
+  return fallback ? { provider: fallback.provider, model: fallback.model } : null;
+}
+
+function aiModelLabel(status, selection) {
+  if (!selection) return '';
+  const choices = aiModelChoices(status);
+  const key = aiModelKey(selection);
+  const match = choices.find(item => aiModelKey(item) === key);
+  return match ? match.name : String(selection.model || '');
+}
+
+function aiConnectionState(enabled, status) {
+  if (!enabled) return 'local';
+  if (status === null || status === undefined) return 'loading';
+  return status.available ? 'ready' : 'unavailable';
+}
+
+function aiConnectionText(t, state) {
+  if (state === 'ready') return t('chat.statusReady');
+  if (state === 'loading') return t('chat.statusLoading');
+  if (state === 'unavailable') return t('chat.statusUnavailable');
+  return t('chat.statusLocal');
+}
+
 function aiModelDisplay(ai) {
   const model = String(ai?.model || 'DSH 模型');
   const provider = String(ai?.provider || '');
@@ -1381,24 +1595,28 @@ function SnippetReportView({ report, t, save, onReset }) {
 function SavedPanel({ t, saved, ready, onOpen, onDelete, onGoProject, onGoSnippet }) {
   const [confirmId, setConfirmId] = useState(null);
   if (!ready) {
-    return h('section', { className: 'ca-card ca-empty' }, h(BusyBar, { t, label: t('saved.loading') }));
+    return h('div', { className: 'ca-history-state' }, h(BusyBar, { t, label: t('saved.loading') }));
   }
   if (!saved.length) {
-    return h('section', { className: 'ca-card ca-empty' },
-      h('h2', { className: 'ca-empty-title' }, t('saved.heading')),
-      h('p', { className: 'ca-copy ca-copy-soft' }, t('saved.empty')),
-      h('div', { className: 'ca-empty-actions' },
+    return h('div', { className: 'ca-history-state' },
+      h('div', { className: 'ca-history-state-icon', 'aria-hidden': true }, h(IconHistory)),
+      h('h2', { className: 'ca-history-state-title' }, t('chat.historyHeading')),
+      h('p', { className: 'ca-history-state-copy' }, t('saved.empty')),
+      h('div', { className: 'ca-history-state-actions' },
         h('button', { type: 'button', className: 'ca-btn ca-btn-primary', onClick: onGoProject }, t('saved.goProject')),
         h('button', { type: 'button', className: 'ca-btn', onClick: onGoSnippet }, t('saved.goSnippet'))));
   }
   return h(React.Fragment, null,
-    h('div', { className: 'ca-section-head' },
-      h('div', { className: 'ca-section-no' }, '§'),
-      h('h2', { className: 'ca-section-title' }, t('saved.heading')),
-      h('p', { className: 'ca-section-lede' }, t('saved.lede')),
-      h('p', { className: 'ca-copy ca-copy-soft ca-small' }, t('saved.note'))),
-    h('div', { className: 'ca-saved-count' }, t('saved.count', { count: saved.length })),
-    h('div', { className: 'ca-list' }, saved.map((item) => {
+    h('div', { className: 'ca-history-intro' },
+      h('div', { className: 'ca-history-intro-icon', 'aria-hidden': true }, h(IconHistory)),
+      h('div', null,
+        h('div', { className: 'ca-history-eyebrow' }, t('chat.historyEyebrow')),
+        h('h2', { className: 'ca-history-title' }, t('chat.historyHeading')),
+        h('p', { className: 'ca-history-lede' }, t('saved.lede')))),
+    h('div', { className: 'ca-history-meta' },
+      h('span', { className: 'ca-history-count' }, t('chat.savedCount', { count: saved.length })),
+      h('span', { className: 'ca-history-local' }, h(IconShield), t('chat.drawerHint'))),
+    h('div', { className: 'ca-history-list' }, saved.map((item) => {
       const meta = item.kind === 'project'
         ? t('saved.meta.project', { files: fmtNum(item.stats && item.stats.codeFiles), lines: fmtNum(item.stats && item.stats.lines) })
         : t('saved.meta.snippet', { language: item.languageLabel || '', lines: fmtNum(item.lineCount) });
@@ -1413,14 +1631,15 @@ function SavedPanel({ t, saved, ready, onOpen, onDelete, onGoProject, onGoSnippe
             h('button', { type: 'button', className: 'ca-btn ca-btn-danger', onClick: () => { setConfirmId(null); onDelete(item.id); } }, t('saved.confirmYes')),
             h('button', { type: 'button', className: 'ca-btn', onClick: () => setConfirmId(null) }, t('common.cancel')))
           : h('div', { className: 'ca-saved-actions' },
-            h('button', { type: 'button', className: 'ca-btn ca-btn-primary', onClick: () => onOpen(item) }, t('saved.open')),
+            h('button', { type: 'button', className: 'ca-btn ca-history-open', onClick: () => onOpen(item) }, t('saved.open')),
             h('button', { type: 'button', className: 'ca-btn ca-btn-ghost', onClick: () => setConfirmId(item.id) }, t('saved.delete'))));
-    })));
+    })),
+    h('p', { className: 'ca-history-note' }, t('saved.note')));
 }
 
 // ───────────────────────────── page ─────────────────────────────
 
-function CodeAtlasPage(props) {
+function LegacyCodeAtlasPage(props) {
   const t = props.t;
   const onBack = props.onBack;
   const inRightbar = Boolean(props.inRightbar);
@@ -1694,6 +1913,696 @@ function CodeAtlasPage(props) {
       h('footer', { className: 'ca-footer' },
         h('p', { className: 'ca-footer-line' }, footerAi ? t('footer.noteAi') : t('footer.note')),
         h('p', { className: 'ca-footer-line' }, footerAi ? t('footer.storageAi') : t('footer.storage')))));
+}
+
+// ───────────────────────────── conversation-first workspace ─────────────────────────────
+
+const CHAT_SNIPPET_LANGS = ['auto', 'javascript', 'typescript', 'python', 'java', 'cpp', 'csharp', 'go', 'rust', 'kotlin', 'swift', 'php', 'ruby', 'dart', 'text'];
+
+function snippetLanguageLabels(t) {
+  return {
+    auto: t('snippet.lang.auto'), javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python',
+    java: 'Java', cpp: 'C / C++', csharp: 'C#', go: 'Go', rust: 'Rust', kotlin: 'Kotlin',
+    swift: 'Swift', php: 'PHP', ruby: 'Ruby', dart: 'Dart', text: t('snippet.lang.text'),
+  };
+}
+
+function snippetLanguageName(language, t) {
+  const labels = snippetLanguageLabels(t);
+  return labels[language] || language || t('snippet.lang.auto');
+}
+
+function ChatTopBar({ t, state, status, savedCount, onOpenHistory, onBack }) {
+  const statusTitle = state === 'unavailable' && status && status.reason ? status.reason : aiConnectionText(t, state);
+  return h('header', { className: 'ca-top' },
+    h('div', { className: 'ca-brand' },
+      h('span', { className: 'ca-brand-glyph', 'aria-hidden': true }, h(AtlasGlyph, { size: 32 })),
+      h('span', { className: 'ca-brand-copy' },
+        h('span', { className: 'ca-brand-name' }, 'Code Atlas'),
+        h('span', { className: 'ca-brand-sub' }, t('chat.brandSub')))),
+    h('div', { className: 'ca-top-actions' },
+      h('span', { className: 'ca-top-status', 'data-state': state, title: statusTitle, role: 'status' },
+        h('span', { className: 'ca-status-dot', 'data-state': state, 'aria-hidden': true }),
+        h('span', { className: 'ca-top-status-text' }, aiConnectionText(t, state))),
+      h('button', {
+        type: 'button', className: 'ca-top-btn', 'aria-label': t('chat.historyAria', { count: savedCount }),
+        'aria-haspopup': 'dialog', onClick: onOpenHistory,
+      },
+      h(IconHistory), h('span', { className: 'ca-top-btn-label' }, t('chat.history')),
+      h('span', { className: 'ca-history-badge' }, String(savedCount))),
+      h('button', { type: 'button', className: 'ca-top-btn ca-top-btn-back', 'aria-label': t('page.back'), onClick: onBack },
+        h(IconArrowLeft), h('span', { className: 'ca-top-btn-label' }, t('page.back')))));
+}
+
+function ModelPicker({ t, status, selection, disabled, onSelect }) {
+  if (!status) {
+    return h('div', { className: 'ca-model-picker ca-model-placeholder', role: 'status' },
+      h('span', { className: 'ca-mini-spinner', 'aria-hidden': true }),
+      h('span', null, t('chat.modelLoading')));
+  }
+  const choices = aiModelChoices(status);
+  if (!choices.length) {
+    return h('div', { className: 'ca-model-picker ca-model-placeholder', title: status.reason || '', role: 'status' },
+      h(IconSparkles, { size: 14 }), h('span', null, t('chat.modelEmpty')));
+  }
+  const groups = [];
+  const byProvider = new Map();
+  for (const item of choices) {
+    let group = byProvider.get(item.provider);
+    if (!group) {
+      group = { provider: item.provider, name: item.providerName || item.provider, items: [] };
+      byProvider.set(item.provider, group);
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
+  const value = selection ? aiModelKey(selection) : '';
+  return h('div', { className: 'ca-model-picker', 'data-empty': choices.length ? 'false' : 'true' },
+    h('span', { className: 'ca-model-picker-glyph', 'aria-hidden': true }, h(IconSparkles, { size: 14 })),
+    h('select', {
+      className: 'ca-model-select', value, disabled: Boolean(disabled),
+      'aria-label': t('chat.modelAria'), title: t('chat.modelAria'),
+      onChange: (event) => {
+        const picked = parseAiModelKey(event.target.value);
+        const match = picked && choices.find(item => aiModelKey(item) === aiModelKey(picked));
+        if (match && typeof onSelect === 'function') onSelect({ provider: match.provider, model: match.model });
+      },
+    }, groups.map(group => h('optgroup', { key: group.provider, label: group.name },
+      group.items.map(item => {
+        const label = (item.name || item.model) + (item.default ? ` (${t('chat.modelDefault')})` : '');
+        return h('option', {
+          key: aiModelKey(item), value: aiModelKey(item),
+          title: item.description || `${group.name} / ${item.model}`,
+        }, label);
+      })))),
+    h('span', { className: 'ca-model-chevron', 'aria-hidden': true }, h(IconChevronDown, { size: 12 })));
+}
+
+function AiToggle({ t, enabled, busy, onToggle }) {
+  return h('button', {
+    type: 'button', role: 'switch', className: 'ca-ai-toggle', 'aria-checked': enabled ? 'true' : 'false',
+    'aria-label': t('ai.toggleAria'), disabled: Boolean(busy), onClick: onToggle,
+  },
+  h('span', { className: 'ca-ai-toggle-icon', 'aria-hidden': true }, h(IconSparkles, { size: 13 })),
+  h('span', { className: 'ca-ai-toggle-label' }, t('chat.ai')),
+  h('span', { className: 'ca-ai-mini-track', 'aria-hidden': true }, h('span', { className: 'ca-ai-mini-thumb' })));
+}
+
+function ChatComposer({
+  t, mode, setMode, code, setCode, language, setLanguage, busy, aiEnabled, aiStatus, selection,
+  onSelectModel, onToggleAi, onFiles, onSubmit, onClear, onSample,
+}) {
+  const zipRef = useRef(null);
+  const dirRef = useRef(null);
+  const codesRef = useRef(null);
+  const [drag, setDrag] = useState(false);
+  const running = Boolean(busy);
+  const langLabels = snippetLanguageLabels(t);
+  const pick = (ref) => { if (!running && ref && ref.current) ref.current.click(); };
+  const take = (event) => {
+    const list = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (list.length) onFiles(list);
+  };
+  useEffect(() => {
+    const el = dirRef.current;
+    if (el) {
+      el.setAttribute('webkitdirectory', '');
+      el.setAttribute('directory', '');
+    }
+  }, []);
+  const privacy = !aiEnabled ? 'local' : aiStatus && !aiStatus.available ? 'unavailable' : 'ai';
+  const privacyText = privacy === 'local' ? t('chat.privacyOff') : privacy === 'unavailable' ? t('chat.privacyUnavailable') : t('chat.privacyOn');
+
+  return h('section', {
+    className: 'ca-composer', 'data-mode': mode, 'data-drag': drag ? 'true' : 'false',
+    'aria-label': mode === 'project' ? t('chat.modeProject') : t('chat.modeSnippet'),
+  },
+  h('div', { className: 'ca-compose-top' },
+    h('div', { className: 'ca-mode-switch', role: 'tablist', 'aria-label': t('chat.modeAria') },
+      h('button', {
+        type: 'button', role: 'tab', className: 'ca-mode-tab', 'aria-selected': mode === 'project' ? 'true' : 'false',
+        disabled: running, onClick: () => setMode('project'),
+      }, h(IconFolder), h('span', null, t('chat.modeProject'))),
+      h('button', {
+        type: 'button', role: 'tab', className: 'ca-mode-tab', 'aria-selected': mode === 'snippet' ? 'true' : 'false',
+        disabled: running, onClick: () => setMode('snippet'),
+      }, h(IconCode), h('span', null, t('chat.modeSnippet')))),
+    h('span', { className: 'ca-compose-hint' }, mode === 'project' ? t('chat.composeProjectHint') : t('snippet.keyboard'))),
+
+  mode === 'project'
+    ? h(React.Fragment, null,
+      h('button', {
+        type: 'button', className: 'ca-project-drop', 'data-drag': drag ? 'true' : 'false', disabled: running,
+        onClick: () => pick(zipRef),
+        onDragEnter: (e) => { e.preventDefault(); setDrag(true); },
+        onDragOver: (e) => { e.preventDefault(); setDrag(true); },
+        onDragLeave: () => setDrag(false),
+        onDrop: (e) => {
+          e.preventDefault(); setDrag(false);
+          if (running) return;
+          const list = Array.from(e.dataTransfer.files || []);
+          if (list.length) onFiles(list);
+        },
+      },
+      h('span', { className: 'ca-project-drop-glyph', 'aria-hidden': true }, h(IconUpload, { size: 21 })),
+      h('span', { className: 'ca-project-drop-copy' },
+        h('span', { className: 'ca-project-drop-title' }, drag ? t('chat.projectDropActive') : t('chat.projectDrop')),
+        h('span', { className: 'ca-project-drop-hint' }, t('chat.projectDropHint'))),
+      h('span', { className: 'ca-project-drop-arrow', 'aria-hidden': true }, h(IconArrowRight, { size: 17 }))),
+      h('div', { className: 'ca-project-alt' },
+        h('button', { type: 'button', className: 'ca-soft-btn', disabled: running, onClick: () => pick(dirRef) }, h(IconFolder), t('import.folder')),
+        h('button', { type: 'button', className: 'ca-soft-btn', disabled: running, onClick: () => pick(codesRef) }, h(IconFile), t('import.files')),
+        h('span', { className: 'ca-project-types' }, t('chat.projectTypes'))),
+      h('input', { ref: zipRef, type: 'file', accept: '.zip,application/zip,application/x-zip-compressed', style: { display: 'none' }, tabIndex: -1, 'aria-hidden': true, onChange: take }),
+      h('input', { ref: dirRef, type: 'file', multiple: true, style: { display: 'none' }, tabIndex: -1, 'aria-hidden': true, onChange: take }),
+      h('input', { ref: codesRef, type: 'file', multiple: true, accept: '.js,.jsx,.mjs,.cjs,.ts,.tsx,.mts,.cts,.py,.java,.go,.rs,.c,.h,.cpp,.hpp,.cs,.rb,.php,.swift,.kt,.kts,.vue,.svelte,.html,.htm,.css,.scss,.less,.json,.yml,.yaml,.toml,.md,.txt', style: { display: 'none' }, tabIndex: -1, 'aria-hidden': true, onChange: take }))
+    : h('div', { className: 'ca-code-shell' },
+      h('div', { className: 'ca-code-chrome' },
+        h('span', { className: 'ca-code-prompt', 'aria-hidden': true }, '›_'),
+        h('select', {
+          className: 'ca-lang-select', value: language, 'aria-label': t('snippet.languageAria'),
+          onChange: (event) => setLanguage(event.target.value),
+        }, CHAT_SNIPPET_LANGS.map(value => h('option', { key: value, value }, langLabels[value]))),
+        h('div', { className: 'ca-code-tools' },
+          h('span', { className: 'ca-samples-label' }, t('chat.samplesLabel')),
+          h('button', { type: 'button', className: 'ca-code-tool', disabled: running, onClick: () => onSample(SAMPLE_JS) }, t('snippet.sampleJs')),
+          h('button', { type: 'button', className: 'ca-code-tool', disabled: running, onClick: () => onSample(SAMPLE_PY) }, t('snippet.samplePy')),
+          code ? h('button', { type: 'button', className: 'ca-code-tool ca-code-clear', disabled: running, onClick: onClear }, t('snippet.clear')) : null)),
+      h('label', { className: 'ca-sr-only', htmlFor: 'ca-snippet-code' }, t('snippet.language')),
+      h('textarea', {
+        id: 'ca-snippet-code', className: 'ca-code-input', value: code, spellCheck: false, autoCapitalize: 'off', autoCorrect: 'off',
+        placeholder: t('snippet.placeholder'), 'aria-label': t('snippet.heading'), rows: 5,
+        onChange: (event) => setCode(event.target.value),
+        onKeyDown: (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !running) { event.preventDefault(); onSubmit(); }
+        },
+      })),
+
+  h('div', { className: 'ca-compose-foot' },
+    h('div', { className: 'ca-ai-controls' },
+      h(AiToggle, { t, enabled: aiEnabled, busy: running, onToggle: onToggleAi }),
+      h('span', { className: 'ca-foot-divider', 'aria-hidden': true }),
+      h(ModelPicker, { t, status: aiStatus, selection, disabled: running, onSelect: onSelectModel })),
+    mode === 'project'
+      ? h('button', { type: 'button', className: 'ca-send-btn', disabled: running, onClick: () => pick(zipRef) },
+        running ? t('chat.sending') : t('chat.addProject'), h(IconFolder))
+      : h('button', { type: 'button', className: 'ca-send-btn', disabled: running || !code.trim(), onClick: onSubmit },
+        running ? t('chat.sending') : t('chat.send'), h(IconArrowUp, { size: 15 }))),
+  h('p', { className: 'ca-compose-privacy', 'data-mode': privacy }, h(IconShield), h('span', null, privacyText)));
+}
+
+function WelcomeView({ t, aiEnabled, mode, onChoose }) {
+  return h('section', { className: 'ca-welcome' },
+    h('div', { className: 'ca-hero-mark', 'aria-hidden': true }, h(CodeAtlasIcon, { size: 38 })),
+    h('div', { className: 'ca-hero-chip' }, h(IconSparkles, { size: 13 }), aiEnabled ? t('chat.heroEyebrowAi') : t('chat.heroEyebrowLocal')),
+    h('h1', { className: 'ca-hero-title' }, t('chat.heroTitle')),
+    h('p', { className: 'ca-hero-sub' }, aiEnabled ? t('chat.heroSub') : t('chat.heroSubLocal')),
+    h('div', { className: 'ca-starters' },
+      h('button', { type: 'button', className: 'ca-starter', 'data-active': mode === 'project' ? 'true' : undefined, onClick: () => onChoose('project') },
+        h('span', { className: 'ca-starter-icon', 'aria-hidden': true }, h(IconFolder)),
+        h('span', { className: 'ca-starter-copy' },
+          h('span', { className: 'ca-starter-title' }, t('chat.starterProjectTitle')),
+          h('span', { className: 'ca-starter-desc' }, t('chat.starterProjectDesc'))),
+        h('span', { className: 'ca-starter-arrow', 'aria-hidden': true }, h(IconArrowRight))),
+      h('button', { type: 'button', className: 'ca-starter', 'data-active': mode === 'snippet' ? 'true' : undefined, onClick: () => onChoose('snippet') },
+        h('span', { className: 'ca-starter-icon', 'aria-hidden': true }, h(IconCode)),
+        h('span', { className: 'ca-starter-copy' },
+          h('span', { className: 'ca-starter-title' }, t('chat.starterSnippetTitle')),
+          h('span', { className: 'ca-starter-desc' }, t('chat.starterSnippetDesc'))),
+        h('span', { className: 'ca-starter-arrow', 'aria-hidden': true }, h(IconArrowRight)))));
+}
+
+function UserTurn({ t, entry }) {
+  const isProject = entry.kind === 'project';
+  const requestText = isProject
+    ? t('chat.projectRequest', { title: entry.title || t('chat.attachmentProject') })
+    : t('chat.snippetRequest');
+  const chips = [];
+  if (isProject) {
+    if (entry.sourceLabel) chips.push({ key: 'source', icon: h(IconFolder), text: entry.sourceLabel });
+    if (entry.stats) chips.push({ key: 'stats', icon: h(IconText), text: t('saved.meta.project', { files: fmtNum(entry.stats.codeFiles), lines: fmtNum(entry.stats.lines) }) });
+  } else {
+    chips.push({ key: 'code', icon: h(IconCode), text: t('chat.attachmentCode', { language: entry.languageLabel || entry.language || 'Code', lines: fmtNum(entry.lineCount) }) });
+  }
+  return h('div', { className: 'ca-turn ca-turn-user' },
+    h('div', { className: 'ca-user-bubble' },
+      h('span', { className: 'ca-sr-only' }, t('chat.yourRequest') + '：'),
+      h('p', { className: 'ca-user-request' }, requestText),
+      chips.length ? h('div', { className: 'ca-user-meta' }, chips.map(chip => h('span', { key: chip.key, className: 'ca-user-chip' }, chip.icon, h('span', null, chip.text)))) : null));
+}
+
+function AiAvatar() {
+  return h('div', { className: 'ca-ai-avatar', 'aria-hidden': true }, h(AtlasGlyph, { size: 27 }));
+}
+
+function PendingThread({ t, pending, busy, aiEnabled }) {
+  const label = busy === 'reading' ? t('chat.pendingReading')
+    : busy === 'analyzing' || busy === 'snippet' ? (busy === 'snippet' ? t('snippet.analyzing') : t('import.analyzing'))
+      : busy === 'ai' ? (pending.kind === 'project' ? t('ai.analyzingProject') : t('ai.analyzingSnippet'))
+        : t('chat.sending');
+  return h('div', { className: 'ca-thread' },
+    h(UserTurn, { t, entry: pending }),
+    h('div', { className: 'ca-turn ca-turn-ai' },
+      h(AiAvatar),
+      h('div', { className: 'ca-ai-column' },
+        h('div', { className: 'ca-ai-byline' },
+          h('span', { className: 'ca-ai-name' }, t('chat.byline')),
+          h('span', { className: 'ca-ai-tag', 'data-mode': aiEnabled ? 'ai' : 'local' }, aiEnabled ? t('chat.aiTag') : t('chat.localTag')),
+          aiEnabled && pending.model ? h('span', { className: 'ca-ai-model' }, pending.model) : null),
+        h('div', { className: 'ca-thinking', role: 'status', 'aria-live': 'polite' },
+          h('span', { className: 'ca-spinner', 'aria-hidden': true }),
+          h('span', { className: 'ca-thinking-text' }, label),
+          h('span', { className: 'ca-thinking-dots', 'aria-hidden': true }, h('i', { key: '1' }), h('i', { key: '2' }), h('i', { key: '3' }))))));
+}
+
+function ReportThread({ t, kind, report, save, onReset, aiStatus }) {
+  const aiOn = Boolean(report.aiMeta && report.aiMeta.mode === 'ai');
+  const modelLabel = aiOn ? (aiModelLabel(aiStatus, { provider: report.aiMeta.provider, model: report.aiMeta.model }) || report.aiMeta.model) : '';
+  return h('div', { className: 'ca-thread' },
+    h(UserTurn, { t, entry: report }),
+    h('div', { className: 'ca-turn ca-turn-ai' },
+      h(AiAvatar),
+      h('div', { className: 'ca-ai-column' },
+        h('div', { className: 'ca-ai-byline' },
+          h('span', { className: 'ca-ai-name' }, t('chat.byline')),
+          h('span', { className: 'ca-ai-tag', 'data-mode': aiOn ? 'ai' : 'local' }, aiOn ? t('chat.aiTag') : t('chat.localTag')),
+          aiOn && modelLabel ? h('span', { className: 'ca-ai-model', title: `${report.aiMeta.provider || ''} / ${report.aiMeta.model || ''}`.trim() }, modelLabel) : null),
+        h('div', { className: 'ca-answer' },
+          kind === 'project'
+            ? h(ProjectReportView, { report, t, save, onReset })
+            : h(SnippetReportView, { report, t, save, onReset })))));
+}
+
+function ContinueDock({ t, state, status, selection, onOpen }) {
+  const model = resolveAiModel(status, selection);
+  const label = state === 'ready' ? (model ? aiModelLabel(status, model) : aiConnectionText(t, state)) : aiConnectionText(t, state);
+  return h('div', { className: 'ca-continue', role: 'group', 'aria-label': t('chat.continue') },
+    h('span', { className: 'ca-continue-lead' }, h(IconSparkles, { size: 14 }), t('chat.continue')),
+    h('button', { type: 'button', className: 'ca-continue-chip', onClick: () => onOpen('project') }, h(IconFolder), t('chat.continueProject')),
+    h('button', { type: 'button', className: 'ca-continue-chip', onClick: () => onOpen('snippet') }, h(IconCode), t('chat.continueSnippet')),
+    h('span', { className: 'ca-continue-model', 'data-state': state, title: label },
+      h('span', { className: 'ca-status-dot', 'data-state': state, 'aria-hidden': true }), h('span', { className: 'ca-continue-model-text' }, label)));
+}
+
+function HistoryDrawer({ t, saved, savedReady, onClose, onOpen, onDelete, onGoProject, onGoSnippet, closeRef }) {
+  return h('div', { className: 'ca-overlay' },
+    h('div', { className: 'ca-overlay-backdrop', 'aria-hidden': true, onClick: onClose }),
+    h('aside', { className: 'ca-history-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('chat.historyHeading') },
+      h('div', { className: 'ca-drawer-top' },
+        h('span', { className: 'ca-drawer-top-brand' }, h(AtlasGlyph, { size: 25 }), h('span', null, t('chat.history'))),
+        h('button', { type: 'button', ref: closeRef, className: 'ca-icon-btn', 'aria-label': t('chat.historyClose'), onClick: onClose }, h(IconClose))),
+      h('div', { className: 'ca-history-scroll' },
+        h(SavedPanel, { t, saved, ready: savedReady, onOpen, onDelete, onGoProject, onGoSnippet }))));
+}
+
+function CodeAtlasPage(props) {
+  const t = props.t;
+  const onBack = props.onBack;
+  const inRightbar = Boolean(props.inRightbar);
+  const [composeMode, setComposeMode] = useState('snippet');
+  const [composeOpen, setComposeOpen] = useState(true);
+  const [activeKind, setActiveKind] = useState(null);
+  const [pending, setPending] = useState(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [project, setProject] = useState(null);
+  const [snippet, setSnippet] = useState(null);
+  const [saved, setSaved] = useState([]);
+  const [savedReady, setSavedReady] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [notice, setNotice] = useState(null);
+  const [save, setSave] = useState(null);
+  const [snippetCode, setSnippetCode] = useState('');
+  const [snippetLang, setSnippetLang] = useState('auto');
+  const [aiEnabled, setAiEnabled] = useState(() => readAiEnabled());
+  const [aiStatus, setAiStatus] = useState(null);
+  const [aiSelection, setAiSelection] = useState(() => readAiModelPreference());
+  const aliveRef = useRef(true);
+  const aiAbortRef = useRef(null);
+  const threadRef = useRef(null);
+  const closeHistoryRef = useRef(null);
+  const active = activeKind === 'project' ? project : activeKind === 'snippet' ? snippet : null;
+  const selectedModel = resolveAiModel(aiStatus, aiSelection);
+  const selectedModelName = aiModelLabel(aiStatus, selectedModel);
+  const connection = aiConnectionState(aiEnabled, aiStatus);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { aliveRef.current = false; };
+  }, []);
+
+  useEffect(() => () => { if (aiAbortRef.current) aiAbortRef.current.abort(); }, []);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const status = await fetchAiStatus();
+      if (alive) setAiStatus(status);
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!aiSelection || !aiStatus) return;
+    const choices = aiModelChoices(aiStatus);
+    if (choices.length && !choices.some(item => aiModelKey(item) === aiModelKey(aiSelection))) {
+      writeAiModelPreference(null);
+      setAiSelection(null);
+    }
+  }, [aiStatus, aiSelection]);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const list = await loadSavedRecords();
+      if (!alive) return;
+      setSaved(list);
+      setSavedReady(true);
+      const lastId = readLastReportId();
+      if (lastId) {
+        const item = list.find(x => x.id === lastId);
+        if (item) {
+          if (item.kind === 'project') {
+            setProject(item);
+            setComposeMode('project');
+          } else {
+            setSnippet(item);
+            setSnippetCode(item.code || '');
+            setSnippetLang(item.language || 'auto');
+            setComposeMode('snippet');
+          }
+          setActiveKind(item.kind);
+          setComposeOpen(false);
+          setSave({ id: item.id, where: 'saved' });
+        }
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!historyOpen) return undefined;
+    const onKeyDown = (event) => { if (event && event.key === 'Escape') setHistoryOpen(false); };
+    try { window.addEventListener('keydown', onKeyDown); } catch { /* no DOM listener in tests */ }
+    return () => { try { window.removeEventListener('keydown', onKeyDown); } catch { /* ignore */ } };
+  }, [historyOpen]);
+
+  useEffect(() => {
+    if (!historyOpen) return;
+    const el = closeHistoryRef.current;
+    if (el && typeof el.focus === 'function') {
+      try { el.focus(); } catch { /* focus is an enhancement */ }
+    }
+  }, [historyOpen]);
+
+  useEffect(() => {
+    const el = threadRef.current;
+    if (!el) return;
+    try {
+      if (typeof el.scrollTo === 'function') el.scrollTo({ top: 0, behavior: 'smooth' });
+      else el.scrollTop = 0;
+    } catch { try { el.scrollTop = 0; } catch { /* ignore */ } }
+  }, [activeKind, active && active.id, pending && pending.at]);
+
+  const refreshStatus = () => {
+    void fetchAiStatus().then(status => { if (aliveRef.current) setAiStatus(status); });
+  };
+
+  const adoptModel = (selection) => {
+    writeAiModelPreference(selection);
+    setAiSelection(selection ? { provider: selection.provider, model: selection.model } : null);
+  };
+
+  const persist = async (report) => {
+    setSave({ id: report.id, where: 'saving' });
+    const where = await saveReportRecord(report);
+    if (!aliveRef.current) return where;
+    if (where !== 'none') {
+      setSaved(prev => mergeSavedRecords(prev, [report]).slice(0, MAX_SAVED_RECORDS));
+      rememberLastReport(report.id);
+    }
+    setSave({ id: report.id, where: where === 'host' ? 'host' : where === 'browser' ? 'browser' : 'failed' });
+    return where;
+  };
+
+  const stampReport = (report) => {
+    const now = Date.now();
+    const prev = saved.find(x => x.id === report.id);
+    return { ...report, createdAt: prev ? prev.createdAt || report.createdAt : report.createdAt || now, updatedAt: now };
+  };
+
+  const toggleAi = () => {
+    if (busy) return;
+    const next = !aiEnabled;
+    setAiEnabled(next);
+    writeAiEnabled(next);
+    setNotice({ kind: 'info', text: t(next ? 'ai.onToast' : 'ai.offToast') });
+    if (next) refreshStatus();
+  };
+
+  const handleFiles = async (files) => {
+    if (busy) return;
+    const selection = selectedModel;
+    const modelName = aiEnabled && selection ? selectedModelName : '';
+    const first = files && files[0];
+    const guessedTitle = first && (first.webkitRelativePath ? String(first.webkitRelativePath).split('/')[0] : String(first.name || '').replace(/\.zip$/i, '')) || t('chat.attachmentProject');
+    setNotice(null);
+    setBusy('reading');
+    setPending({
+      kind: 'project', title: guessedTitle, sourceLabel: first && first.name ? String(first.name) : '',
+      stats: null, model: modelName, at: Date.now(),
+    });
+    await new Promise(resolve => setTimeout(resolve, 30));
+    try {
+      const ingested = await ingestFileList(files);
+      if (!aliveRef.current) return;
+      setPending(prev => prev ? { ...prev, title: ingested.title, sourceLabel: ingested.sourceLabel } : prev);
+      setBusy('analyzing');
+      await new Promise(resolve => setTimeout(resolve, 30));
+      let analysis = CodeAtlas.analyzeProject({
+        files: ingested.files,
+        title: ingested.title,
+        sourceLabel: ingested.sourceLabel,
+        warnings: ingested.warnings,
+      });
+      setPending(prev => prev ? { ...prev, stats: { codeFiles: analysis.stats.codeFiles, lines: analysis.stats.lines } } : prev);
+      if (aiEnabled) {
+        setBusy('ai');
+        await new Promise(resolve => setTimeout(resolve, 30));
+        const controller = new AbortController();
+        aiAbortRef.current = controller;
+        try {
+          const payload = { kind: 'project', files: ingested.files, report: analysis };
+          if (selection) { payload.provider = selection.provider; payload.model = selection.model; }
+          const enhanced = await interpretWithAi(payload, controller.signal);
+          if (!aliveRef.current) return;
+          if (!enhanced || !enhanced.aiMeta || enhanced.aiMeta.mode !== 'ai') throw new Error('AI 服务没有返回可用的增强报告。');
+          analysis = enhanced;
+        } catch (error) {
+          if (!aliveRef.current) return;
+          const message = error && error.message ? error.message : String(error);
+          if (error && (error.code === 'AI_MODEL_UNAVAILABLE' || error.code === 'AI_MODEL_INVALID')) {
+            adoptModel(null);
+            refreshStatus();
+          }
+          analysis = { ...analysis, aiFallback: { message, at: Date.now(), model: selection ? selection.model : '' } };
+          setNotice({ kind: 'error', text: t('ai.failedFallback', { message }) });
+        } finally {
+          if (aiAbortRef.current === controller) aiAbortRef.current = null;
+        }
+      }
+      const stamped = stampReport(analysis);
+      setProject(stamped);
+      setActiveKind('project');
+      setPending(null);
+      setComposeOpen(false);
+      setBusy('');
+      await persist(stamped);
+    } catch (error) {
+      if (!aliveRef.current) return;
+      const message = error && error.message ? error.message : String(error);
+      setNotice({ kind: 'error', text: t('import.error', { message }) });
+      setPending(null);
+      setComposeOpen(true);
+      setBusy('');
+    }
+  };
+
+  const handleSnippetAnalyze = async () => {
+    if (busy) return;
+    if (!snippetCode.trim()) {
+      setNotice({ kind: 'error', text: t('snippet.needCode') });
+      return;
+    }
+    const selection = selectedModel;
+    const modelName = aiEnabled && selection ? selectedModelName : '';
+    const codeSnapshot = snippetCode;
+    const languageSnapshot = snippetLang;
+    const previewLines = codeSnapshot.replace(/\r\n?/g, '\n').split('\n');
+    if (previewLines.length && previewLines[previewLines.length - 1] === '') previewLines.pop();
+    setNotice(null);
+    setBusy('snippet');
+    setPending({
+      kind: 'snippet', title: '', languageLabel: snippetLanguageName(languageSnapshot, t),
+      lineCount: previewLines.length, model: modelName, at: Date.now(),
+    });
+    await new Promise(resolve => setTimeout(resolve, 30));
+    try {
+      let analysis = CodeAtlas.analyzeSnippet(codeSnapshot, languageSnapshot);
+      setPending(prev => prev ? { ...prev, languageLabel: analysis.languageLabel, lineCount: analysis.lineCount } : prev);
+      if (aiEnabled) {
+        setBusy('ai');
+        await new Promise(resolve => setTimeout(resolve, 30));
+        const controller = new AbortController();
+        aiAbortRef.current = controller;
+        try {
+          const payload = { kind: 'snippet', code: codeSnapshot, language: languageSnapshot, report: analysis };
+          if (selection) { payload.provider = selection.provider; payload.model = selection.model; }
+          const enhanced = await interpretWithAi(payload, controller.signal);
+          if (!aliveRef.current) return;
+          if (!enhanced || !enhanced.aiMeta || enhanced.aiMeta.mode !== 'ai') throw new Error('AI 服务没有返回可用的逐行报告。');
+          analysis = enhanced;
+        } catch (error) {
+          if (!aliveRef.current) return;
+          const message = error && error.message ? error.message : String(error);
+          if (error && (error.code === 'AI_MODEL_UNAVAILABLE' || error.code === 'AI_MODEL_INVALID')) {
+            adoptModel(null);
+            refreshStatus();
+          }
+          analysis = { ...analysis, aiFallback: { message, at: Date.now(), model: selection ? selection.model : '' } };
+          setNotice({ kind: 'error', text: t('ai.failedFallback', { message }) });
+        } finally {
+          if (aiAbortRef.current === controller) aiAbortRef.current = null;
+        }
+      }
+      const stamped = stampReport(analysis);
+      setSnippet(stamped);
+      setActiveKind('snippet');
+      setPending(null);
+      setComposeOpen(false);
+      setBusy('');
+      await persist(stamped);
+    } catch (error) {
+      if (!aliveRef.current) return;
+      const message = error && error.message ? error.message : String(error);
+      setNotice({ kind: 'error', text: t('import.error', { message }) });
+      setPending(null);
+      setComposeOpen(true);
+      setBusy('');
+    }
+  };
+
+  const openSaved = (item) => {
+    setNotice(null);
+    setPending(null);
+    setHistoryOpen(false);
+    if (item.kind === 'project') {
+      setProject(item);
+      setComposeMode('project');
+    } else {
+      setSnippet(item);
+      setSnippetCode(item.code || '');
+      setSnippetLang(item.language || 'auto');
+      setComposeMode('snippet');
+    }
+    setActiveKind(item.kind);
+    setComposeOpen(false);
+    setSave({ id: item.id, where: 'saved' });
+    rememberLastReport(item.id);
+  };
+
+  const deleteSaved = async (id) => {
+    const where = await deleteReportRecord(id);
+    if (!aliveRef.current) return;
+    if (where === 'none') {
+      setNotice({ kind: 'error', text: t('saved.deleteFailed') });
+      return;
+    }
+    setSaved(prev => prev.filter(x => x.id !== id));
+    setSave(prev => (prev && prev.id === id ? null : prev));
+    if (readLastReportId() === id) rememberLastReport(null);
+  };
+
+  const resetProject = () => {
+    setProject(null);
+    setSave(null);
+    setActiveKind(null);
+    setPending(null);
+    setNotice(null);
+    setComposeMode('project');
+    setComposeOpen(true);
+    if (readLastReportId() === (project && project.id)) rememberLastReport(null);
+  };
+
+  const resetSnippet = () => {
+    setSnippet(null);
+    setSave(null);
+    setActiveKind(null);
+    setPending(null);
+    setNotice(null);
+    setComposeMode('snippet');
+    setComposeOpen(true);
+    if (readLastReportId() === (snippet && snippet.id)) rememberLastReport(null);
+  };
+
+  const chooseMode = (next) => {
+    if (busy) return;
+    setNotice(null);
+    setComposeMode(next);
+    setComposeOpen(true);
+  };
+
+  const openHistoryItem = (item) => openSaved(item);
+  const leaveHistoryFor = (next) => {
+    setHistoryOpen(false);
+    chooseMode(next);
+  };
+
+  const showComposer = !active || composeOpen;
+  const activeSave = save && active && save.id === active.id ? save : null;
+  let body = null;
+  if (pending) {
+    body = h(PendingThread, { t, pending, busy, aiEnabled });
+  } else if (active && activeKind === 'project') {
+    body = h(ReportThread, { t, kind: 'project', report: active, save: activeSave, onReset: resetProject, aiStatus });
+  } else if (active && activeKind === 'snippet') {
+    body = h(ReportThread, { t, kind: 'snippet', report: active, save: activeSave, onReset: resetSnippet, aiStatus });
+  } else {
+    body = h(WelcomeView, { t, aiEnabled, mode: composeMode, onChoose: (next) => { if (!busy) setComposeMode(next); } });
+  }
+
+  return h('div', { className: 'ca-page', 'data-surface': inRightbar ? 'rightbar' : 'main' },
+    h('style', null, CSS_TEXT),
+    h('div', { className: 'ca-chat-shell' },
+      h(ChatTopBar, {
+        t, state: connection, status: aiStatus, savedCount: saved.length,
+        onOpenHistory: () => setHistoryOpen(true), onBack,
+      }),
+      h('div', { className: 'ca-workspace' },
+        h('main', { className: 'ca-main', ref: threadRef, 'aria-label': t('chat.workspaceAria') },
+          notice ? h('div', { className: 'ca-notice-wrap' }, h(Notice, { notice, t, onDismiss: () => setNotice(null) })) : null,
+          body),
+        h('div', { className: 'ca-dock' },
+          showComposer
+            ? h(ChatComposer, {
+              t, mode: composeMode, setMode: setComposeMode,
+              code: snippetCode, setCode: setSnippetCode, language: snippetLang, setLanguage: setSnippetLang,
+              busy: busy ? (busy === 'reading' || busy === 'analyzing' || busy === 'snippet' || busy === 'ai' ? busy : 'analyzing') : '',
+              aiEnabled, aiStatus, selection: selectedModel, onSelectModel: adoptModel, onToggleAi: toggleAi,
+              onFiles: handleFiles, onSubmit: handleSnippetAnalyze,
+              onClear: () => setSnippetCode(''), onSample: (sample) => { setSnippetCode(sample); setSnippetLang('auto'); setNotice(null); },
+            })
+            : h(ContinueDock, {
+              t, state: connection, status: aiStatus, selection: aiSelection,
+              onOpen: (next) => { if (!busy) chooseMode(next); },
+            })))),
+    historyOpen
+      ? h(HistoryDrawer, {
+        t, saved, savedReady, closeRef: closeHistoryRef,
+        onClose: () => setHistoryOpen(false), onOpen: openHistoryItem, onDelete: deleteSaved,
+        onGoProject: () => leaveHistoryFor('project'), onGoSnippet: () => leaveHistoryFor('snippet'),
+      })
+      : null);
 }
 
 // ───────────────────────────── styles (theme tokens only) ─────────────────────────────
@@ -1977,6 +2886,313 @@ button.ca-linkchip:focus-visible { outline: 2px solid var(--ca-brand); outline-o
 .ca-ai-page-section { display: flex; flex-direction: column; gap: 4px; }
 .ca-ai-page-heading { margin: 0; font-size: 13.5px; font-weight: 640; color: var(--ca-ink); }
 .ca-ai-page-evidence { padding-top: 8px; border-top: 1px solid var(--ca-line); }
+
+/* ── Conversation workspace: a calm, dialog-first surface built only from theme tokens. ── */
+.ca-page {
+  position: relative;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 440px at 86% -8%, color-mix(in srgb, var(--ca-brand) 12%, transparent), transparent 68%),
+    radial-gradient(760px 400px at 3% 108%, color-mix(in srgb, var(--ca-brand) 6%, transparent), transparent 72%),
+    var(--ca-bg);
+}
+.ca-chat-shell { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; max-width: 1040px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 28px); }
+html[data-platform="darwin"] .ca-top { padding-top: calc(12px + var(--dsh-frame-top-clearance, 0px)); min-height: calc(64px + var(--dsh-frame-top-clearance, 0px)); }
+.ca-top { display: flex; align-items: center; gap: 12px; flex: none; min-height: 64px; padding: 12px 2px 10px; }
+.ca-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.ca-brand-glyph { display: inline-flex; flex: none; line-height: 0; }
+.ca-brand-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ca-brand-name { color: var(--ca-ink); font-size: 15px; font-weight: 680; line-height: 1.25; letter-spacing: -.015em; white-space: nowrap; }
+.ca-brand-sub { color: var(--ca-muted); font-size: 10.5px; line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
+.ca-top-actions { display: flex; align-items: center; gap: 6px; min-width: 0; margin-left: auto; }
+.ca-top-status { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 999px; color: var(--ca-muted); font-size: 11px; font-weight: 570; line-height: 1; white-space: nowrap; transition: color .18s, background .18s, border-color .18s; }
+.ca-top-status[data-state="ready"] { color: color-mix(in srgb, var(--ca-ok) 82%, var(--ca-ink)); background: color-mix(in srgb, var(--ca-ok) 8%, transparent); border-color: color-mix(in srgb, var(--ca-ok) 17%, transparent); }
+.ca-top-status[data-state="loading"] { color: var(--ca-brand); background: color-mix(in srgb, var(--ca-brand) 6%, transparent); border-color: color-mix(in srgb, var(--ca-brand) 16%, transparent); }
+.ca-top-status[data-state="unavailable"] { color: var(--ca-danger); background: color-mix(in srgb, var(--ca-danger) 6%, transparent); border-color: color-mix(in srgb, var(--ca-danger) 16%, transparent); }
+.ca-top-status[data-state="local"] { background: var(--ca-soft); border-color: var(--ca-line); }
+.ca-status-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ca-muted); }
+.ca-status-dot[data-state="ready"] { background: var(--ca-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ca-ok) 14%, transparent); }
+.ca-status-dot[data-state="loading"] { background: var(--ca-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ca-brand) 13%, transparent); animation: ca-pulse 1.4s ease-in-out infinite; }
+.ca-status-dot[data-state="unavailable"] { background: var(--ca-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ca-danger) 12%, transparent); }
+.ca-status-dot[data-state="local"] { background: var(--ca-muted); }
+.ca-top-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ca-muted); font-size: 12px; font-weight: 570; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+.ca-top-btn:hover { background: var(--ca-soft); color: var(--ca-ink); }
+.ca-top-btn[aria-haspopup="dialog"] { background: var(--ca-card); border-color: var(--ca-line); color: var(--ca-ink); }
+.ca-top-btn[aria-haspopup="dialog"]:hover { border-color: var(--ca-line-strong); background: var(--ca-soft); }
+.ca-top-btn-back { padding: 0 8px; }
+.ca-history-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--ca-soft); color: var(--ca-muted); font-size: 10px; font-weight: 660; line-height: 1; font-variant-numeric: tabular-nums; }
+.ca-top-btn:focus-visible, .ca-top-btn:focus-visible, .ca-icon-btn:focus-visible, .ca-starter:focus-visible, .ca-mode-tab:focus-visible,
+.ca-project-drop:focus-visible, .ca-soft-btn:focus-visible, .ca-code-tool:focus-visible, .ca-ai-toggle:focus-visible,
+.ca-send-btn:focus-visible, .ca-continue-chip:focus-visible, .ca-history-open:focus-visible { outline: 2px solid var(--ca-brand); outline-offset: 2px; }
+.ca-workspace { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.ca-main { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 8px 3px 16px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ca-line-strong) transparent; }
+.ca-notice-wrap { width: 100%; max-width: 860px; margin: 0 auto 12px; }
+.ca-notice-wrap .ca-notice { padding: 10px 12px; border-radius: 14px; background: var(--ca-card); box-shadow: 0 4px 14px color-mix(in srgb, var(--ca-bg) 28%, transparent); }
+
+/* Welcome: a quiet invitation with two starter choices. */
+.ca-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; padding: 12px 6px 18px; text-align: center; }
+.ca-hero-mark { position: relative; display: grid; place-items: center; flex: none; width: 76px; height: 76px; margin-bottom: 18px; border: 1px solid color-mix(in srgb, var(--ca-brand) 26%, var(--ca-line)); border-radius: 24px; background: linear-gradient(145deg, color-mix(in srgb, var(--ca-brand) 21%, var(--ca-card)), color-mix(in srgb, var(--ca-brand) 4%, var(--ca-card))); color: var(--ca-brand); box-shadow: 0 16px 38px color-mix(in srgb, var(--ca-brand) 16%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ca-bg) 60%, transparent); }
+.ca-hero-mark::before { content: ''; position: absolute; top: 5px; right: 5px; width: 11px; height: 11px; border: 2px solid var(--ca-card); border-radius: 50%; background: var(--ca-warn); }
+.ca-hero-mark::after { content: ''; position: absolute; bottom: 10px; left: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ca-brand); opacity: .38; }
+.ca-hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--ca-brand) 24%, var(--ca-line)); border-radius: 999px; background: color-mix(in srgb, var(--ca-brand) 7%, var(--ca-card)); color: var(--ca-brand); font-size: 11px; font-weight: 620; line-height: 1.5; letter-spacing: .02em; }
+.ca-hero-title { max-width: 620px; margin: 12px 0 0; color: var(--ca-ink); font-size: clamp(28px, 4vw, 38px); font-weight: 690; line-height: 1.3; letter-spacing: -.035em; text-wrap: balance; }
+.ca-hero-sub { max-width: 590px; margin: 12px 0 0; color: var(--ca-muted); font-size: 13px; line-height: 1.85; text-wrap: balance; }
+.ca-starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; width: min(620px, 100%); margin-top: 24px; text-align: left; }
+.ca-starter { appearance: none; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 13px; border: 1px solid var(--ca-line); border-radius: 16px; background: var(--ca-card); color: var(--ca-ink); text-align: left; cursor: pointer; box-shadow: 0 3px 12px color-mix(in srgb, var(--ca-bg) 22%, transparent); transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease; }
+.ca-starter:hover, .ca-starter[data-active="true"] { border-color: color-mix(in srgb, var(--ca-brand) 42%, var(--ca-line)); background: color-mix(in srgb, var(--ca-brand) 5%, var(--ca-card)); box-shadow: 0 7px 20px color-mix(in srgb, var(--ca-brand) 12%, transparent); transform: translateY(-1px); }
+.ca-starter-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--ca-brand) 10%, var(--ca-soft)); color: var(--ca-brand); }
+.ca-starter-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.ca-starter-title { color: var(--ca-ink); font-size: 13px; font-weight: 650; line-height: 1.45; }
+.ca-starter-desc { color: var(--ca-muted); font-size: 11.3px; line-height: 1.55; }
+.ca-starter-arrow { display: inline-flex; flex: none; color: var(--ca-muted); transition: transform .16s, color .16s; }
+.ca-starter:hover .ca-starter-arrow { color: var(--ca-brand); transform: translateX(2px); }
+
+/* The dialog box: one surface for attachments, code, model choice and the AI switch. */
+.ca-dock { flex: none; padding: 4px clamp(0px, 1vw, 8px) 14px; }
+.ca-composer { display: flex; flex-direction: column; gap: 11px; width: 100%; max-width: 860px; margin: 0 auto; padding: 14px 16px 12px; border: 1px solid var(--ca-line-strong); border-radius: 24px; background: var(--ca-card); box-shadow: 0 16px 42px color-mix(in srgb, var(--ca-bg) 38%, transparent), 0 2px 8px color-mix(in srgb, var(--ca-bg) 18%, transparent); transition: border-color .18s ease, box-shadow .18s ease; }
+.ca-composer:focus-within { border-color: color-mix(in srgb, var(--ca-brand) 48%, var(--ca-line-strong)); box-shadow: 0 16px 42px color-mix(in srgb, var(--ca-bg) 38%, transparent), 0 0 0 3px color-mix(in srgb, var(--ca-brand) 11%, transparent); }
+.ca-compose-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ca-mode-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 11px; background: var(--ca-soft); }
+.ca-mode-tab { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 0; border-radius: 8px; background: transparent; color: var(--ca-muted); font-size: 11.8px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
+.ca-mode-tab svg { width: 14px; height: 14px; opacity: .8; }
+.ca-mode-tab:hover:not(:disabled) { color: var(--ca-ink); }
+.ca-mode-tab[aria-selected="true"] { background: var(--ca-card); color: var(--ca-ink); box-shadow: 0 1px 4px color-mix(in srgb, var(--ca-bg) 28%, transparent), 0 0 0 1px color-mix(in srgb, var(--ca-line) 72%, transparent); }
+.ca-mode-tab[aria-selected="true"] svg { color: var(--ca-brand); opacity: 1; }
+.ca-mode-tab:disabled { opacity: .55; cursor: wait; }
+.ca-compose-hint { padding-right: 2px; color: var(--ca-muted); font-size: 11px; line-height: 1.5; }
+.ca-project-drop { appearance: none; display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px; border: 1.5px dashed color-mix(in srgb, var(--ca-brand) 36%, var(--ca-line-strong)); border-radius: 16px; background: color-mix(in srgb, var(--ca-brand) 4%, var(--ca-soft)); color: var(--ca-ink); text-align: left; cursor: pointer; transition: border-color .16s, background .16s; }
+.ca-project-drop:hover:not(:disabled), .ca-project-drop[data-drag="true"] { border-color: var(--ca-brand); background: color-mix(in srgb, var(--ca-brand) 9%, var(--ca-soft)); }
+.ca-project-drop:disabled { opacity: .6; cursor: wait; }
+.ca-project-drop-glyph { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border: 1px solid color-mix(in srgb, var(--ca-brand) 22%, var(--ca-line)); border-radius: 12px; background: var(--ca-card); color: var(--ca-brand); }
+.ca-project-drop-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ca-project-drop-title { color: var(--ca-ink); font-size: 13.2px; font-weight: 620; line-height: 1.5; }
+.ca-project-drop-hint { color: var(--ca-muted); font-size: 11.2px; line-height: 1.55; }
+.ca-project-drop-arrow { display: inline-flex; flex: none; margin-left: auto; color: var(--ca-brand); opacity: .8; transition: transform .16s; }
+.ca-project-drop:hover .ca-project-drop-arrow { transform: translateX(2px); }
+.ca-project-alt { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 0 2px; }
+.ca-soft-btn { appearance: none; display: inline-flex; align-items: center; gap: 5px; height: 29px; padding: 0 9px; border: 1px solid var(--ca-line); border-radius: 8px; background: transparent; color: var(--ca-muted); font-size: 11.2px; font-weight: 570; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+.ca-soft-btn:hover:not(:disabled) { border-color: var(--ca-line-strong); background: var(--ca-soft); color: var(--ca-ink); }
+.ca-soft-btn:disabled { opacity: .5; cursor: wait; }
+.ca-project-types { margin-left: auto; color: var(--ca-muted); font-size: 10.6px; line-height: 1.55; }
+.ca-code-shell { overflow: hidden; border: 1px solid var(--ca-line); border-radius: 16px; background: color-mix(in srgb, var(--ca-soft) 47%, var(--ca-card)); transition: border-color .16s, box-shadow .16s; }
+.ca-code-shell:focus-within { border-color: color-mix(in srgb, var(--ca-brand) 44%, var(--ca-line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ca-brand) 9%, transparent); }
+.ca-code-chrome { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 38px; padding: 4px 8px 4px 11px; border-bottom: 1px solid color-mix(in srgb, var(--ca-line) 78%, transparent); background: color-mix(in srgb, var(--ca-soft) 68%, transparent); }
+.ca-code-prompt { color: var(--ca-brand); font-family: var(--ca-mono); font-size: 11px; font-weight: 700; letter-spacing: -.09em; user-select: none; }
+.ca-lang-select { height: 27px; padding: 0 5px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ca-ink); font-size: 11.2px; font-weight: 630; cursor: pointer; outline: none; }
+.ca-lang-select:hover { border-color: var(--ca-line); background: var(--ca-card); }
+.ca-lang-select:focus-visible { outline: 2px solid var(--ca-brand); outline-offset: 1px; }
+.ca-code-tools { display: flex; align-items: center; justify-content: flex-end; gap: 2px; flex-wrap: wrap; margin-left: auto; }
+.ca-samples-label { margin-right: 2px; color: var(--ca-muted); font-size: 10.4px; line-height: 1.5; }
+.ca-code-tool { appearance: none; padding: 4px 7px; border: 0; border-radius: 6px; background: transparent; color: var(--ca-muted); font-size: 10.7px; font-weight: 570; line-height: 1.5; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s; }
+.ca-code-tool:hover:not(:disabled) { background: color-mix(in srgb, var(--ca-brand) 8%, transparent); color: var(--ca-brand); }
+.ca-code-tool:disabled { opacity: .5; cursor: wait; }
+.ca-code-tool.ca-code-clear { color: var(--ca-danger); }
+.ca-code-tool.ca-code-clear:hover:not(:disabled) { background: color-mix(in srgb, var(--ca-danger) 9%, transparent); color: var(--ca-danger); }
+.ca-code-input { display: block; width: 100%; min-height: 132px; max-height: 280px; margin: 0; padding: 12px 14px; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--ca-ink); font-family: var(--ca-mono); font-size: 12.2px; line-height: 1.7; tab-size: 2; white-space: pre; overflow: auto; }
+.ca-code-input::placeholder { color: var(--ca-muted); opacity: .72; }
+.ca-compose-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 1px; }
+.ca-ai-controls { display: flex; flex: 1 1 auto; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.ca-ai-toggle { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 9px 0 5px; border: 1px solid color-mix(in srgb, var(--ca-brand) 25%, var(--ca-line)); border-radius: 999px; background: color-mix(in srgb, var(--ca-brand) 7%, var(--ca-card)); color: var(--ca-ink); font-size: 11.8px; font-weight: 630; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .16s, border-color .16s, color .16s; }
+.ca-ai-toggle[aria-checked="false"] { border-color: var(--ca-line); background: var(--ca-soft); color: var(--ca-muted); }
+.ca-ai-toggle:disabled { opacity: .55; cursor: wait; }
+.ca-ai-toggle-icon { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ca-brand); color: var(--ca-bg); transition: background .16s, color .16s; }
+.ca-ai-toggle[aria-checked="false"] .ca-ai-toggle-icon { background: color-mix(in srgb, var(--ca-muted) 28%, var(--ca-soft)); color: var(--ca-muted); }
+.ca-ai-mini-track { position: relative; display: inline-block; flex: none; width: 27px; height: 16px; border-radius: 999px; background: var(--ca-brand); transition: background .16s; }
+.ca-ai-toggle[aria-checked="false"] .ca-ai-mini-track { background: var(--ca-line-strong); }
+.ca-ai-mini-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ca-card); box-shadow: 0 1px 3px color-mix(in srgb, var(--ca-bg) 30%, transparent); transition: transform .16s ease; }
+.ca-ai-toggle[aria-checked="true"] .ca-ai-mini-thumb { transform: translateX(11px); }
+.ca-foot-divider { width: 1px; height: 18px; margin: 0 1px; background: var(--ca-line); }
+.ca-model-picker { position: relative; display: inline-flex; align-items: center; gap: 5px; min-width: 0; height: 34px; max-width: min(100%, 320px); padding: 0 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ca-muted); font-size: 11.3px; line-height: 1.4; white-space: nowrap; transition: border-color .15s, background .15s; }
+.ca-model-picker:hover, .ca-model-picker:focus-within { border-color: var(--ca-line); background: var(--ca-soft); }
+.ca-model-picker-glyph { display: inline-flex; flex: none; color: var(--ca-brand); opacity: .86; }
+.ca-model-select { appearance: none; -webkit-appearance: none; min-width: 0; max-width: 248px; padding: 0 15px 0 0; border: 0; outline: 0; background: transparent; color: var(--ca-ink); font-size: 11.8px; font-weight: 610; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; }
+.ca-model-select:disabled { opacity: .55; cursor: wait; }
+.ca-model-chevron { position: absolute; top: 50%; right: 6px; display: inline-flex; color: var(--ca-muted); pointer-events: none; transform: translateY(-50%); }
+.ca-model-placeholder { gap: 6px; cursor: default; color: var(--ca-muted); }
+.ca-model-placeholder .ca-mini-spinner { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--ca-line-strong); border-top-color: var(--ca-brand); border-radius: 50%; animation: ca-spin 1s linear infinite; }
+.ca-send-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 36px; padding: 0 11px 0 15px; border: 1px solid var(--ca-brand); border-radius: 12px; background: var(--ca-brand); color: var(--ca-bg); font-size: 12.2px; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 5px 14px color-mix(in srgb, var(--ca-brand) 23%, transparent); transition: filter .15s, transform .12s, box-shadow .15s, opacity .15s; }
+.ca-send-btn:hover:not(:disabled) { filter: brightness(1.06); box-shadow: 0 7px 18px color-mix(in srgb, var(--ca-brand) 30%, transparent); transform: translateY(-1px); }
+.ca-send-btn:active:not(:disabled) { transform: translateY(0); }
+.ca-send-btn:disabled { opacity: .43; cursor: not-allowed; box-shadow: none; }
+.ca-compose-privacy { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 0 3px; color: var(--ca-muted); font-size: 10.6px; line-height: 1.65; }
+.ca-compose-privacy svg { flex: none; margin-top: 1px; color: var(--ca-ok); }
+.ca-compose-privacy[data-mode="unavailable"] svg { color: var(--ca-warn); }
+.ca-compose-privacy[data-mode="local"] svg { color: var(--ca-muted); }
+
+/* The dock after an answer stays chat-like and invites another reading. */
+.ca-continue { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; max-width: 880px; margin: 0 auto; padding: 7px 9px; border: 1px solid var(--ca-line); border-radius: 18px; background: color-mix(in srgb, var(--ca-card) 94%, transparent); box-shadow: 0 8px 26px color-mix(in srgb, var(--ca-bg) 24%, transparent); }
+.ca-continue-lead { display: inline-flex; align-items: center; gap: 5px; padding: 0 4px 0 5px; color: var(--ca-brand); font-size: 11.4px; font-weight: 640; white-space: nowrap; }
+.ca-continue-chip { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 9px; background: var(--ca-soft); color: var(--ca-ink); font-size: 11.5px; font-weight: 580; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+.ca-continue-chip svg { width: 14px; height: 14px; }
+.ca-continue-chip:hover { border-color: color-mix(in srgb, var(--ca-brand) 28%, var(--ca-line)); background: color-mix(in srgb, var(--ca-brand) 8%, var(--ca-soft)); color: var(--ca-brand); }
+.ca-continue-model { display: inline-flex; align-items: center; gap: 6px; min-width: 0; margin-left: auto; padding: 0 6px 0 4px; color: var(--ca-muted); font-size: 10.8px; font-weight: 560; white-space: nowrap; }
+.ca-continue-model-text { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Conversation turns and the report as the assistant's answer. */
+.ca-thread { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 880px; margin: 0 auto; padding: 5px 1px 16px; }
+.ca-turn-user { display: flex; justify-content: flex-end; padding-left: clamp(22px, 14%, 110px); }
+.ca-user-bubble { max-width: 100%; min-width: 0; padding: 11px 15px 12px; border: 1px solid color-mix(in srgb, var(--ca-brand) 24%, var(--ca-line)); border-radius: 19px 19px 6px 19px; background: color-mix(in srgb, var(--ca-brand) 8%, var(--ca-card)); box-shadow: 0 3px 12px color-mix(in srgb, var(--ca-bg) 18%, transparent); }
+.ca-user-request { margin: 0; color: var(--ca-ink); font-size: 13px; font-weight: 590; line-height: 1.65; overflow-wrap: anywhere; }
+.ca-user-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.ca-user-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--ca-brand) 14%, var(--ca-line)); border-radius: 6px; background: color-mix(in srgb, var(--ca-card) 76%, transparent); color: var(--ca-muted); font-size: 10.4px; line-height: 1.55; overflow-wrap: anywhere; }
+.ca-user-chip svg { flex: none; width: 12px; height: 12px; opacity: .8; }
+.ca-turn-ai { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 11px; align-items: start; }
+.ca-ai-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; line-height: 0; box-shadow: 0 4px 12px color-mix(in srgb, var(--ca-brand) 19%, transparent); }
+.ca-ai-avatar svg { display: block; width: 32px; height: 32px; }
+.ca-ai-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ca-ai-byline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-height: 28px; color: var(--ca-muted); font-size: 11px; line-height: 1.4; }
+.ca-ai-name { color: var(--ca-ink); font-size: 12.3px; font-weight: 660; letter-spacing: -.005em; }
+.ca-ai-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: color-mix(in srgb, var(--ca-brand) 10%, var(--ca-soft)); color: var(--ca-brand); font-size: 10px; font-weight: 660; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.ca-ai-tag[data-mode="local"] { background: var(--ca-soft); color: var(--ca-muted); }
+.ca-ai-model { max-width: 100%; color: var(--ca-muted); font-size: 10.8px; overflow-wrap: anywhere; }
+.ca-thinking { display: inline-flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%; padding: 11px 13px; border: 1px solid var(--ca-line); border-radius: 14px; background: var(--ca-card); color: var(--ca-muted); font-size: 12px; line-height: 1.65; box-shadow: 0 4px 16px color-mix(in srgb, var(--ca-bg) 18%, transparent); }
+.ca-thinking .ca-spinner { flex: none; width: 15px; height: 15px; }
+.ca-thinking-text { min-width: 0; overflow-wrap: anywhere; }
+.ca-thinking-dots { display: inline-flex; gap: 3px; flex: none; margin-left: auto; }
+.ca-thinking-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--ca-brand); opacity: .3; animation: ca-bounce 1.15s ease-in-out infinite; }
+.ca-thinking-dots i:nth-child(2) { animation-delay: .15s; }
+.ca-thinking-dots i:nth-child(3) { animation-delay: .3s; }
+.ca-answer { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.ca-answer .ca-card { border-radius: 15px; border-color: var(--ca-line); box-shadow: 0 3px 12px color-mix(in srgb, var(--ca-bg) 15%, transparent); }
+.ca-answer .ca-report-top-card { gap: 15px; padding: 21px 22px 22px; border-color: color-mix(in srgb, var(--ca-brand) 17%, var(--ca-line)); border-radius: 20px; background: linear-gradient(155deg, color-mix(in srgb, var(--ca-brand) 5%, var(--ca-card)), var(--ca-card) 48%); box-shadow: 0 10px 32px color-mix(in srgb, var(--ca-bg) 25%, transparent); }
+.ca-answer .ca-eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .07em; }
+.ca-answer .ca-report-title { margin-top: 7px; color: var(--ca-ink); font-size: 24px; font-weight: 680; line-height: 1.4; letter-spacing: -.02em; }
+.ca-answer .ca-report-meta { gap: 3px 11px; margin-top: 5px; font-size: 11.3px; }
+.ca-answer .ca-report-actions { gap: 7px; }
+.ca-answer .ca-report-actions .ca-btn { min-height: 32px; padding: 0 11px; border-radius: 10px; font-size: 11.8px; }
+.ca-answer .ca-save { padding: 5px 9px; font-size: 10.6px; }
+.ca-answer .ca-headline { color: var(--ca-ink); font-size: 15.5px; font-weight: 610; line-height: 1.75; letter-spacing: -.005em; }
+.ca-answer .ca-copy { font-size: 13.2px; line-height: 1.85; }
+.ca-answer .ca-stats { grid-template-columns: repeat(auto-fit, minmax(102px, 1fr)); gap: 8px; }
+.ca-answer .ca-stat { padding: 11px 12px; border-radius: 13px; border-color: var(--ca-line); background: color-mix(in srgb, var(--ca-soft) 72%, var(--ca-card)); }
+.ca-answer .ca-stat-value { font-size: 22px; font-weight: 680; line-height: 1.3; letter-spacing: -.02em; }
+.ca-answer .ca-stat-label { margin-top: 1px; font-size: 11px; }
+.ca-answer .ca-section { gap: 13px; scroll-margin-top: 18px; }
+.ca-answer .ca-section-no { display: inline-block; font-size: 10.5px; letter-spacing: .12em; }
+.ca-answer .ca-section-title { color: var(--ca-ink); font-size: 20px; font-weight: 660; line-height: 1.4; letter-spacing: -.015em; }
+.ca-answer .ca-section-lede { font-size: 12.6px; line-height: 1.8; }
+.ca-answer .ca-module { border-radius: 14px; box-shadow: 0 3px 12px color-mix(in srgb, var(--ca-bg) 13%, transparent); }
+.ca-answer .ca-details { border-radius: 15px; }
+.ca-answer .ca-diagram-card { border-radius: 16px; }
+.ca-answer .ca-lines { border-radius: 15px; box-shadow: 0 3px 12px color-mix(in srgb, var(--ca-bg) 13%, transparent); }
+.ca-answer .ca-ai-disclosure { border-radius: 12px; }
+.ca-answer .ca-points { border-radius: 12px; }
+
+/* History drawer. */
+.ca-overlay { position: absolute; inset: 0; z-index: 40; display: flex; justify-content: flex-end; }
+.ca-overlay-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--ca-bg) 70%, transparent); backdrop-filter: blur(2px); animation: ca-fade-in .16s ease-out; }
+.ca-history-drawer { position: relative; z-index: 1; display: flex; flex-direction: column; width: min(430px, 100%); height: 100%; border-left: 1px solid var(--ca-line); background: var(--ca-card); box-shadow: -16px 0 44px color-mix(in srgb, var(--ca-bg) 42%, transparent); animation: ca-drawer-in .22s cubic-bezier(.2, .8, .2, 1); }
+.ca-drawer-top { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 15px 18px 13px; border-bottom: 1px solid color-mix(in srgb, var(--ca-line) 72%, transparent); }
+.ca-drawer-top-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ca-ink); font-size: 12px; font-weight: 650; letter-spacing: .01em; }
+.ca-icon-btn { appearance: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ca-muted); cursor: pointer; transition: color .15s, background .15s; }
+.ca-icon-btn:hover { background: var(--ca-soft); color: var(--ca-ink); }
+.ca-history-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 18px 24px; scrollbar-width: thin; scrollbar-color: var(--ca-line-strong) transparent; }
+.ca-history-intro { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 16px; }
+.ca-history-intro-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--ca-brand) 10%, var(--ca-soft)); color: var(--ca-brand); }
+.ca-history-eyebrow { color: var(--ca-brand); font-size: 9.8px; font-weight: 680; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+.ca-history-title { margin: 3px 0 0; color: var(--ca-ink); font-size: 21px; font-weight: 680; line-height: 1.3; letter-spacing: -.02em; }
+.ca-history-lede { margin: 6px 0 0; color: var(--ca-muted); font-size: 12px; line-height: 1.75; }
+.ca-history-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; color: var(--ca-muted); font-size: 10.8px; line-height: 1.6; }
+.ca-history-count { font-weight: 620; }
+.ca-history-local { display: inline-flex; align-items: center; gap: 4px; }
+.ca-history-local svg { width: 13px; height: 13px; color: var(--ca-ok); }
+.ca-history-list { display: flex; flex-direction: column; gap: 9px; margin-top: 11px; }
+.ca-history-list .ca-saved-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; border-color: var(--ca-line); border-radius: 15px; background: color-mix(in srgb, var(--ca-soft) 29%, var(--ca-card)); transition: border-color .15s, box-shadow .15s; }
+.ca-history-list .ca-saved-item:hover { border-color: color-mix(in srgb, var(--ca-brand) 27%, var(--ca-line)); box-shadow: 0 5px 15px color-mix(in srgb, var(--ca-bg) 27%, transparent); }
+.ca-history-list .ca-saved-kind { display: inline-flex; align-items: center; flex: none; height: 22px; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--ca-brand) 16%, var(--ca-line)); border-radius: 7px; background: color-mix(in srgb, var(--ca-brand) 8%, var(--ca-soft)); color: var(--ca-brand); font-size: 10px; font-weight: 650; line-height: 1; }
+.ca-history-list .ca-saved-main { flex: 1 1 160px; min-width: 0; }
+.ca-history-list .ca-saved-title { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ca-ink); font-size: 13px; font-weight: 630; line-height: 1.5; overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ca-history-list .ca-saved-meta { gap: 2px 9px; margin-top: 3px; color: var(--ca-muted); font-size: 10.5px; line-height: 1.55; }
+.ca-history-list .ca-saved-actions { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin-left: auto; }
+.ca-history-open { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 30px; height: 30px; padding: 0 11px; border: 1px solid color-mix(in srgb, var(--ca-brand) 27%, var(--ca-line)); border-radius: 9px; background: color-mix(in srgb, var(--ca-brand) 8%, var(--ca-card)); color: var(--ca-brand); font-size: 11.2px; font-weight: 620; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s; }
+.ca-history-open:hover { border-color: color-mix(in srgb, var(--ca-brand) 45%, var(--ca-line)); background: color-mix(in srgb, var(--ca-brand) 14%, var(--ca-card)); }
+.ca-history-list .ca-saved-actions .ca-btn-ghost { min-height: 30px; padding: 0 8px; border-radius: 8px; font-size: 11px; }
+.ca-saved-confirm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; padding-top: 8px; border-top: 1px dashed var(--ca-line); color: var(--ca-ink); font-size: 11px; line-height: 1.6; }
+.ca-saved-confirm .ca-btn { min-height: 28px; padding: 0 9px; border-radius: 8px; font-size: 10.8px; }
+.ca-history-note { margin: 16px 2px 0; color: var(--ca-muted); font-size: 10.4px; line-height: 1.75; opacity: .9; }
+.ca-history-state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 8px 24px; text-align: center; }
+.ca-history-state .ca-busy { width: 100%; }
+.ca-history-state-icon { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 2px; border-radius: 16px; background: var(--ca-soft); color: var(--ca-muted); }
+.ca-history-state-title { margin: 0; color: var(--ca-ink); font-size: 20px; font-weight: 660; line-height: 1.4; }
+.ca-history-state-copy { max-width: 290px; margin: 0; color: var(--ca-muted); font-size: 12px; line-height: 1.8; }
+.ca-history-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 4px; }
+
+@keyframes ca-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes ca-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .28; } 30% { transform: translateY(-3px); opacity: .9; } }
+@keyframes ca-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ca-drawer-in { from { opacity: .5; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+
+@media (max-width: 620px) {
+  .ca-chat-shell { padding: 0 12px; }
+  .ca-top { gap: 6px; min-height: 58px; padding: 10px 0 8px; }
+  .ca-brand-sub { display: none; }
+  .ca-top-status { padding: 0 8px; font-size: 10.4px; }
+  .ca-top-btn { padding: 0 8px; }
+  .ca-top-btn-label { display: none; }
+  .ca-top-btn[aria-haspopup="dialog"] { padding: 0 7px; }
+  .ca-welcome { padding-top: 6px; }
+  .ca-hero-mark { width: 64px; height: 64px; margin-bottom: 14px; border-radius: 20px; }
+  .ca-hero-title { font-size: 27px; }
+  .ca-hero-sub { font-size: 12.4px; line-height: 1.8; }
+  .ca-starters { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+  .ca-starter { padding: 10px 11px; }
+  .ca-dock { padding: 4px 0 10px; }
+  .ca-composer { gap: 10px; padding: 12px 12px 10px; border-radius: 21px; }
+  .ca-compose-hint { display: none; }
+  .ca-code-input { min-height: 116px; }
+  .ca-project-types { width: 100%; margin-left: 0; }
+  .ca-send-btn { min-height: 34px; padding: 0 10px 0 13px; font-size: 11.6px; }
+  .ca-compose-privacy { font-size: 10.3px; }
+  .ca-turn-ai { grid-template-columns: 27px minmax(0, 1fr); gap: 8px; }
+  .ca-ai-avatar { width: 27px; height: 27px; border-radius: 9px; }
+  .ca-ai-avatar svg { width: 27px; height: 27px; }
+  .ca-user-bubble { padding: 10px 12px 11px; border-radius: 17px 17px 5px 17px; }
+  .ca-answer .ca-report-top-card { padding: 17px 15px 18px; border-radius: 18px; }
+  .ca-answer .ca-report-title { font-size: 21px; }
+  .ca-answer .ca-card { padding: 15px; border-radius: 14px; }
+  .ca-answer .ca-section-title { font-size: 18px; }
+  .ca-continue { gap: 5px; padding: 7px 8px; border-radius: 16px; }
+  .ca-continue-model { margin-left: 4px; }
+  .ca-history-scroll { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 390px) {
+  .ca-top-status { padding: 0 7px; gap: 0; }
+  .ca-top-status-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-starter, .ca-send-btn, .ca-ai-mini-thumb, .ca-history-drawer, .ca-overlay-backdrop, .ca-thinking-dots i, .ca-status-dot[data-state="loading"] { animation: none; transition: none; }
+}
+
+/* The right sidebar gets the same dialog design at its own width. */
+.ca-page[data-surface="rightbar"] .ca-chat-shell { max-width: none; padding: 0 14px; }
+.ca-page[data-surface="rightbar"] .ca-top { gap: 6px; min-height: 58px; padding: 10px 0 8px; }
+.ca-page[data-surface="rightbar"] .ca-brand-sub { display: none; }
+.ca-page[data-surface="rightbar"] .ca-top-status { padding: 0 8px; font-size: 10.4px; }
+.ca-page[data-surface="rightbar"] .ca-top-btn { padding: 0 7px; }
+.ca-page[data-surface="rightbar"] .ca-top-btn-label { display: none; }
+.ca-page[data-surface="rightbar"] .ca-compose-hint { display: none; }
+.ca-page[data-surface="rightbar"] .ca-hero-mark { width: 62px; height: 62px; margin-bottom: 14px; border-radius: 20px; }
+.ca-page[data-surface="rightbar"] .ca-hero-title { font-size: 26px; }
+.ca-page[data-surface="rightbar"] .ca-hero-sub { font-size: 12px; line-height: 1.75; }
+.ca-page[data-surface="rightbar"] .ca-starters { grid-template-columns: 1fr; gap: 8px; margin-top: 17px; }
+.ca-page[data-surface="rightbar"] .ca-starter { padding: 10px 11px; }
+.ca-page[data-surface="rightbar"] .ca-dock { padding: 4px 0 10px; }
+.ca-page[data-surface="rightbar"] .ca-composer { gap: 10px; padding: 12px 12px 10px; border-radius: 21px; }
+.ca-page[data-surface="rightbar"] .ca-code-input { min-height: 112px; }
+.ca-page[data-surface="rightbar"] .ca-project-types { width: 100%; margin-left: 0; }
+.ca-page[data-surface="rightbar"] .ca-compose-privacy { font-size: 10.3px; }
+.ca-page[data-surface="rightbar"] .ca-turn-ai { grid-template-columns: 27px minmax(0, 1fr); gap: 8px; }
+.ca-page[data-surface="rightbar"] .ca-ai-avatar { width: 27px; height: 27px; border-radius: 9px; }
+.ca-page[data-surface="rightbar"] .ca-ai-avatar svg { width: 27px; height: 27px; }
+.ca-page[data-surface="rightbar"] .ca-answer .ca-card { padding: 15px; border-radius: 14px; }
+.ca-page[data-surface="rightbar"] .ca-answer .ca-report-top-card { padding: 16px 15px 17px; border-radius: 18px; }
+.ca-page[data-surface="rightbar"] .ca-answer .ca-report-title { font-size: 20px; }
+.ca-page[data-surface="rightbar"] .ca-answer .ca-section-title { font-size: 18px; }
+.ca-page[data-surface="rightbar"] .ca-continue { gap: 5px; padding: 7px 8px; border-radius: 16px; }
+.ca-page[data-surface="rightbar"] .ca-continue-model { margin-left: 4px; }
+.ca-page[data-surface="rightbar"] .ca-history-drawer { width: 100%; border-left: 0; }
+.ca-page[data-surface="rightbar"] .ca-history-scroll { padding: 16px 14px 22px; }
 `;
 
 // On load, move any old browser-stored analyses and tombstones to the Host.
@@ -2035,9 +3251,11 @@ export function createClientPlugin() {
 export const __clientTest = {
   DICT, NS, PANEL_ID, RIGHTBAR_TYPE_ID, CSS_TEXT, SAMPLE_JS, SAMPLE_PY,
   RichText, fmtNum, fmtDate, fnDisplayName, fnSignature,
-  CodeAtlasPage, ProjectReportView, ProjectImport, SnippetEditor, SnippetReportView, SavedPanel,
+  CodeAtlasPage, LegacyCodeAtlasPage, ProjectReportView, ProjectImport, SnippetEditor, SnippetReportView, SavedPanel,
   OverviewDiagram, ModuleCard, CodeAtlasIcon, createClientPlugin,
+  ChatComposer, ModelPicker, ChatTopBar, HistoryDrawer, ContinueDock, ReportThread, WelcomeView,
+  aiModelChoices, resolveAiModel, aiConnectionState, parseAiModelKey, aiModelKey,
   AiModeBar, AiBriefing, AiReportNote, readAiEnabled, writeAiEnabled, fetchAiStatus, interpretWithAi,
   ingestFileList, readZipArchive, loadSavedRecords, saveReportRecord, deleteReportRecord,
-  mergeSavedRecords, readLocalSaved, readLastReportId,
+  mergeSavedRecords, readLocalSaved, readLastReportId, rememberLastReport,
 };
