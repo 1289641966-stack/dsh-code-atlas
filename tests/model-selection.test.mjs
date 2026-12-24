@@ -1,3 +1,10 @@
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {after} from 'node:test'
+const isolated=mkdtempSync(join(tmpdir(),'atlas-model-'))
+process.env.DSH_HOME=isolated
+after(()=>rmSync(isolated,{recursive:true,force:true}))
 // Live model catalogue and per-request model override tests. No network or credentials.
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';

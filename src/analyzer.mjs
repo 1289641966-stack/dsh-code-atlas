@@ -1584,13 +1584,20 @@ function buildProject(input) {
     const info = infoByPath.get(f.path);
     const family = info.family === 'config' || info.family === 'doc' ? info.family : info.family;
     let parsed;
-    if (family === 'js' || family === 'python' || family === 'generic' || family === 'web' || family === 'style') {
+    const hit = input.cache?.get(f.path)
+    if (hit && hit.hash === hashText(f.text) && hit.text === f.text) {
+      parsed = JSON.parse(JSON.stringify(hit.parsed))
+    } else if (family === 'js' || family === 'python' || family === 'generic' || family === 'web' || family === 'style') {
       parsed = family === 'js' ? parseJsModule(f.path, f.text)
         : family === 'python' ? parsePythonModule(f.path, f.text)
           : (family === 'web' || family === 'style') ? parseWebModule(f.path, f.text, family)
             : parseGenericModule(f.path, f.text);
     } else {
       parsed = { rawImports: [], exports: [], functions: [], classes: [], topCalls: [], headerComment: family === 'config' ? '' : headerCommentOf(f.text, 'generic'), family };
+    }
+    if (input.cache) {
+      if (hit?.text === f.text) input.hits++
+      input.cache.set(f.path,{hash:hashText(f.text),text:f.text,parsed:JSON.parse(JSON.stringify(parsed))})
     }
     modules.push({
       id: f.path,
@@ -2054,8 +2061,8 @@ function buildProject(input) {
 
   // strip heavy/unneeded internals from modules
   const cleanedModules = modules.map(m => {
-    const { rawImports, importBindings, ...rest } = m;
-    void rawImports; void importBindings;
+    const { rawImports, ...rest } = m;
+    void rawImports;
     return rest;
   });
 

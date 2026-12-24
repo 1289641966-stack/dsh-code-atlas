@@ -1,5 +1,370 @@
+// DSH_LINKS_BEGIN
+const linkId='code-atlas'
+const linkNames={'data-space':'资料空间','translate-excel':'翻译与词汇','code-atlas':'代码全貌解读','side-chat':'侧边聊天','video-to-text':'视频转文字','school-mail':'同济邮箱','github-workbench':'GitHub 工作台','project-memory':'记忆与隐私'}
+const linkActions={'data-space':'选择空间保存资料','translate-excel':'翻译正文、字幕与复习生词','code-atlas':'本地阅读代码与调用关系','side-chat':'在当前对话打开讨论草稿','video-to-text':'转写、字幕与课程笔记','school-mail':'收件箱、待办与日程','github-workbench':'仓库、分支与文件','project-memory':'检查共享范围与恢复状态'}
+let linkHub
+function makeLinkHub(){
+  const plugins=new Map(),listeners=new Set()
+  let packet,timer,dialog
+  function broadcast(){for(const fn of listeners)fn()}
+  function clear(){clearTimeout(timer);packet=null;broadcast()}
+  function navigate(id){
+    const go=plugins.get(id)
+    if(!go)throw Error('请先安装并启用'+linkNames[id])
+    go()
+  }
+  function send(source,target,item){
+    if(packet?.busy)throw Error('正在接收上一份资料，请稍后再试')
+    if(!plugins.has(target))throw Error('请先安装并启用'+linkNames[target])
+    if(!item||!item.name||(!item.file&&!item.text?.trim()&&!item.files?.length))throw Error('没有可转交的内容')
+    const bytes=item.file?.size??new Blob([item.text||JSON.stringify(item.files)]).size
+    if(bytes>12*1024*1024)throw Error('一次最多转交 12 MB，请缩小范围')
+    if(!window.confirm([linkNames[source]+' → '+linkNames[target],item.name+' · '+Math.ceil(bytes/1024)+' KB',item.text?.slice(0,180)||'',packet?'将替换尚未接收的内容。':'','仅在当前窗口暂存 2 分钟，目标页确认后才会使用。继续？'].filter(Boolean).join('\n')))return false
+    clear()
+    packet={source,target,item,until:Date.now()+120000}
+    timer=setTimeout(clear,120000)
+    broadcast()
+    try{navigate(target)}catch(e){clear();throw e}
+    return true
+  }
+  function palette(){
+    if(dialog?.open){dialog.close();return}
+    const node=(tag,text,css)=>{const el=document.createElement(tag);if(text)el.textContent=text;el.style.cssText=css||'';return el}
+    dialog=node('dialog','','margin:auto;width:min(440px,92vw);max-height:80vh;border:1px solid var(--dsw-alias-border-l1,#8885);border-radius:17px;padding:18px;background:var(--dsw-alias-bg-base,Canvas);color:var(--dsw-alias-label-primary,CanvasText);box-shadow:0 18px 64px #0003;font:14px/1.5 system-ui')
+    dialog.setAttribute('aria-label','插件工作台')
+    const box=dialog
+    const pending=node('div')
+    function renderPending(){
+      pending.replaceChildren()
+      const p=packet
+      if(!p)return
+      const line=node('div','待接收 · '+linkNames[p.target]+' · '+p.item.name.slice(0,72),'margin:8px 0;font-size:13px;overflow-wrap:anywhere')
+      const resume=node('button','打开目标页','background:transparent;border:0;cursor:pointer;color:inherit')
+      resume.onclick=()=>{box.close();if(packet===p)navigate(p.target)}
+      const discard=node('button','丢弃','background:transparent;border:0;cursor:pointer;color:inherit')
+      discard.onclick=()=>{if(packet===p&&!p.busy)clear()}
+      line.append(resume,discard);pending.append(line)
+    }
+    listeners.add(renderPending)
+    renderPending()
+    box.onclose=()=>{listeners.delete(renderPending);box.remove()}
+    const header=node('div','','display:flex;align-items:center;justify-content:space-between;margin-bottom:12px')
+    const close=node('button','关闭','cursor:pointer;color:inherit;background:transparent;border:0')
+    close.onclick=()=>box.close()
+    header.append(node('strong','插件工作台','font-size:17px'),close)
+    const input=node('input','','box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--dsw-alias-border-l1,#8886);border-radius:9px;background:transparent;color:inherit')
+    input.placeholder='搜索插件或操作'
+    const list=node('div','','margin-top:8px;max-height:52vh;overflow:auto')
+    function render(){
+      list.replaceChildren()
+      for(const [id,name] of Object.entries(linkNames)){
+        const active=plugins.has(id)
+        if(!(id+name+linkActions[id]).toLowerCase().includes(input.value.trim().toLowerCase()))continue
+        const b=node('button','','display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer;font:inherit')
+        b.append(node('span',name),node('span',active?linkActions[id]:'未启用','font-size:12px;opacity:.68'))
+        b.disabled=!active
+        if(!active)b.style.opacity='.45'
+        b.onmouseenter=()=>b.style.background='var(--dsw-alias-bg-layer-2,#8882)'
+        b.onmouseleave=()=>b.style.background='transparent'
+        b.onclick=()=>{box.close();try{navigate(id)}catch(e){window.alert(e.message)}}
+        list.append(b)
+      }
+      if(!list.childElementCount)list.append(node('p','没有匹配的操作'))
+    }
+    input.oninput=render
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)list.querySelector('button:enabled')?.click()}
+    render()
+    box.append(header,input,pending,list,node('small','⌘ / Ctrl + Shift + K　打开工作台　·　Esc 关闭','display:block;opacity:.68;margin-top:12px'))
+    const host=document.querySelector('[data-dsh-workbench]')
+    if(!host){listeners.delete(renderPending);return}
+    host.append(box);box.showModal();input.focus()
+  }
+  const keyboard=e=>{
+    if(e.defaultPrevented||e.repeat||e.isComposing||!(e.metaKey||e.ctrlKey)||!e.shiftKey||e.altKey||e.code!=='KeyK')return
+    e.preventDefault();palette()
+  }
+  return {plugins,listeners,palette,send,clear,peek(id){return packet?.target===id&&packet.until>Date.now()?packet:null},
+    register(id,go){
+      if(!plugins.size)window.addEventListener('keydown',keyboard)
+      plugins.set(id,go);broadcast()
+      return ()=>{
+        if(plugins.get(id)!==go)return
+        plugins.delete(id)
+        if(packet?.target===id||packet?.source===id)clear()
+        if(!plugins.size){window.removeEventListener('keydown',keyboard);dialog?.close()}
+        broadcast()
+      }
+    }}
+}
+function registerLinks(ctx){
+  if(typeof window==='undefined'||typeof window.addEventListener!=='function'||typeof document==='undefined')return
+  linkHub=window[Symbol.for('dsh.local.link.v1')]??=makeLinkHub()
+  ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'workbench-'+linkId,order:190},()=>h('div',{'data-dsh-workbench':linkId,style:{display:'contents'}})))
+  ctx.effect(()=>linkHub.register(linkId,()=>{
+    const layout=ctx.get?.('layout')||ctx.layout
+    if(!layout?.selectPanel)throw Error('当前 DSH 不支持切换面板，请通过左栏打开')
+    layout.selectPanel(linkId==='side-chat'?null:linkId==='code-atlas'?'code-atlas-0b9e4e01':linkId)
+    if(linkId==='side-chat'){
+      const right=ctx.get?.('sidebarRight')
+      if(right?.openTab)setTimeout(()=>right.openTab('side-chat'),160)
+      else window.alert('请在当前主对话的右侧边栏打开「侧边聊天」。')
+    }
+  }),'插件工作台')
+}
+const linkStyle={border:'1px solid var(--dsw-alias-border-l1,#8885)',background:'transparent',borderRadius:7,padding:'5px 9px',color:'inherit',font:'inherit',fontSize:12,cursor:'pointer',margin:2}
+function linkOut(target,label,read){
+  if(!linkHub?.plugins.has(target))return null
+  return h('button',{type:'button',style:linkStyle,onClick:async e=>{
+    const b=e.currentTarget;b.disabled=true
+    try{linkHub.send(linkId,target,await read())}catch(err){window.alert(err.message)}finally{b.disabled=false}
+  }},label)
+}
+function LinkInbox({accept,caption,disabled}){
+  const [,tick]=React.useState(0)
+  const refresh=()=>tick(x=>x+1)
+  const [error,note]=React.useState(''),[busy,setBusy]=React.useState(false)
+  React.useEffect(()=>{if(!linkHub)return;linkHub.listeners.add(refresh);refresh();return ()=>linkHub.listeners.delete(refresh)},[])
+  const p=linkHub?.peek(linkId)
+  React.useEffect(()=>{note('')},[p])
+  if(!p)return null
+  return h('section',{'aria-label':'待接收资料',style:{flexShrink:0,padding:'8px 12px',fontSize:13,overflowWrap:'anywhere',borderBottom:'1px solid var(--dsw-alias-border-l1,#8885)'}},
+    h('strong',null,'来自'+linkNames[p.source]+' · '),p.item.name.slice(0,96),
+    h('button',{type:'button',style:linkStyle,disabled:disabled||busy,onClick:async()=>{
+      if(linkHub.peek(linkId)!==p||p.busy)return
+      p.busy=true;setBusy(true);note('')
+      try{await accept(p.item);if(linkHub.peek(linkId)===p)linkHub.clear()}
+      catch(e){note(e.message)}finally{setBusy(false);p.busy=false}
+    }},caption),h('button',{type:'button',disabled:busy,style:linkStyle,onClick:()=>{if(linkHub.peek(linkId)===p)linkHub.clear()}},'丢弃'),
+    error?h('div',{role:'alert'},error):null)
+}
+// DSH_LINKS_END
+function ResourcePanel(){
+  const [data,show]=React.useState(null),[note,tell]=React.useState(''),[busy,wait]=React.useState(false)
+  const [options,edit]=React.useState({})
+  async function request(body){
+    wait(true)
+    try{
+      const result=await (await fetch('/api/plugin-check/dsh-code-atlas?manage=1',{cache:'no-store',...(body?{method:'POST',headers:{'content-type':'application/json','x-dsh-local':'1'},body:JSON.stringify(body)}:{})})).json()
+      if(!result.ok)throw Error(result.message)
+      show(result);edit(result.settings);tell(result.message||'')
+    }catch(e){tell(e.message)}finally{wait(false)}
+  }
+  const button=(text,body)=>h('button',{type:'button',disabled:busy,style:{cursor:'pointer',border:'1px solid var(--dsw-alias-border-l1)',background:'transparent',color:'inherit',borderRadius:7,padding:'5px 9px',margin:3},onClick:()=>request(body)},text)
+  const line=(title,r)=>h('p',null,title+' · 输入 '+r.input+' / 输出 '+r.output+' / 估算 '+r.estimated+' · 缓存 '+r.hits+' 次')
+  const numeric=(k,label)=>h('label',{key:k,style:{display:'flex',justifyContent:'space-between',marginBlock:6}},label,h('input',{style:{width:100},type:'number',min:0,value:options[k]??0,onChange:e=>edit({...options,[k]:Number(e.target.value)})}))
+  const toggle=(k,label)=>h('label',{style:{display:'block'}},h('input',{type:'checkbox',checked:!!options[k],onChange:e=>edit({...options,[k]:e.target.checked})}),label)
+  const model=['dsh-code-atlas','dsh-school-mail','dsh-translate-excel','dsh-video-to-text'].includes('dsh-code-atlas')
+  return h('details',{onToggle:e=>{if(e.target.open&&!data)request()},style:{fontSize:13,marginBlock:12}},
+    h('summary',{style:{cursor:'pointer',fontWeight:600}},'用量与本机备份'),
+    h('div',{role:'status'},busy?'处理中…':note),
+    data?h('div',null,
+      h('p',null,'DSH 进程内存 '+data.rss+' MB'+(model||'dsh-code-atlas'==='dsh-data-space'?' · 软上限 '+data.memory.mb+' MB':'')),
+      model?h('div',null,h('strong',null,'AI 用量 · tokens / UTC'),
+        data.broken?h('div',{role:'alert'},'用量记录损坏，已暂停新调用'):null,
+        line('今日',data.today),line('本月',data.month),
+        data.last?h('p',null,'上次预计输入 '+data.last.input+' · 输出上限 '+data.last.max+(data.last.blocked?' · 预算不足':' · 合计 '+data.last.spent)):null,
+        h('small',null,'预算按预计输入和最大输出预留。未报告用量时按字符估算。0 表示不限。'),
+        numeric('task','单次任务'),numeric('day','每天'),numeric('month','每月'),
+        toggle('economy','低成本模式 · 每次输出最多 2048'),
+        toggle('cache','本机内存复用相同请求 · 最长 5 分钟')):null,
+      model||'dsh-code-atlas'==='dsh-data-space'?numeric('memory','内存软上限 MB · 0 自动'):null,
+      'dsh-code-atlas'==='dsh-video-to-text'?h('small',null,'设为 1024 MB 或更低启用单任务、单线程模式。'):null,
+      model||'dsh-code-atlas'==='dsh-data-space'?button('保存设置',{action:'settings',settings:options}):null,button('刷新'),
+      data.backups?h('div',null,h('p',null,'每天自动备份 · 保留最近 7 份'),button('立即备份',{action:'backup'}),
+        data.backups.map(id=>h('div',{key:id},new Date(Number(id.slice(0,13))).toLocaleString(),button('校验',{action:'verify',id})))):h('small',null,'不备份 GitHub 账号凭据或仓库源码。')):null)
+}
+function EnvironmentCheck() {
+  const dialog = React.useRef(null)
+  const [report,setReport] = React.useState(null)
+  const [busy,setBusy] = React.useState(false)
+  const zh = typeof document === 'undefined' || (document.documentElement.lang || navigator.language || 'zh').startsWith('zh')
+  const tr = (a,b) => zh ? a : b
+  const title = tr('环境检查','Environment check')
+  const labels = {
+    storage:tr('DSH 数据目录可写','Writable DSH home'), model:tr('模型服务接口','Model service'),
+    sessions:tr('对话服务','Session service'),credentials:tr('凭据服务','Credential service'),
+    platform:tr('自动安装平台支持','Runtime platform support'),engine:tr('记忆引擎','Memory engine'),
+    video:tr('解码和 OCR','Video decoding and OCR'),speech:tr('语音模块路径','Speech module path'),
+    template:tr('Excel 模板','Excel template'),
+  }
+  const fixes = {
+    storage:tr('检查 DSH 数据目录的写入权限。','Check write access to DSH home.'),
+    model:tr('在 DSH 设置中启用模型服务。','Enable model services in DSH.'),
+    sessions:tr('重新打开主对话。','Reopen the main conversation.'),
+    credentials:tr('请在桌面版启用凭据服务。','Enable the desktop credential service.'),
+    reveal:tr('请使用系统文件管理器手动打开路径。','Open the path in a file manager.'),
+    git:tr('安装 Git 并重启 DSH。没有 Git 时可用 tar 下载源码快照。','Install Git and restart DSH. With tar, a source snapshot is still available.'),
+    tar:tr('安装 tar 以使用归档下载。Git 克隆仍可单独使用。','Install tar for archive downloads. Git can clone independently.'),
+    platform:tr('请使用支持的系统和处理器。','Use a supported OS and processor.'),
+    engine:tr('检查独立引擎是否已启用且为 0.8.9，或重新安装内置版。','Check standalone engine 0.8.9 or reinstall the bundled version.'),
+    video:tr('等待自检结束。若失败，在视频页重试安装。','Wait for validation, then retry on the video page if needed.'),
+    speech:tr('检查 DSH 安装包中的 sherpa-onnx-node。','Check sherpa-onnx-node in the DSH installation.'),
+    template:tr('重新安装插件，已有词汇表请保留。','Reinstall the plugin and keep existing workbooks.'),
+  }
+  async function check(){
+    setBusy(true)
+    try {
+      const r=await fetch('/api/plugin-check/dsh-code-atlas',{cache:'no-store',signal:AbortSignal.timeout(7000)})
+      if (!r.ok) throw Error()
+      const data=await r.json()
+      if (!Array.isArray(data.checks)) throw Error()
+      setReport(data)
+    }catch{setReport(false)}finally{setBusy(false)}
+  }
+  const btn={display:'inline-flex',alignItems:'center',justifyContent:'center',gap:6,padding:'6px 10px',border:'1px solid var(--dsw-alias-border-l1)',borderRadius:8,background:'var(--dsw-alias-bg-base)',color:'var(--dsw-alias-label-primary)',font:'inherit',fontSize:13,cursor:'pointer'}
+  const muted={color:'var(--dsw-alias-label-secondary)',fontSize:12,lineHeight:1.65,overflowWrap:'anywhere'}
+  return h(React.Fragment,null,
+        linkHub?h('button',{type:'button',title:'插件工作台','aria-label':'插件工作台',onClick:()=>linkHub.palette(),style:{...btn,padding:6,width:30,height:30,border:0,color:muted.color}},h('svg',{width:17,height:17,viewBox:'0 0 20 20',fill:'none',stroke:'currentColor',strokeWidth:1.5,'aria-hidden':true},...[2,11].flatMap(x=>[2,11].map(y=>h('rect',{key:x+'-'+y,x,y,width:6,height:6,rx:1.5}))))):null,
+    h('button',{type:'button',title,'aria-label':title,'aria-haspopup':'dialog',style:{...btn,width:30,height:30,padding:0,flex:'none',border:0,color:muted.color},onClick:()=>{dialog.current.showModal();void check()}},
+      h('svg',{width:17,height:17,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round','aria-hidden':true},h('circle',{cx:12,cy:12,r:9}),h('path',{d:'M12 11v5M12 7.5v.2'}))),
+    h('dialog',{ref:dialog,'aria-label':title,style:{background:'var(--dsw-alias-bg-base)',color:'var(--dsw-alias-label-primary)',margin:'auto',width:'min(390px,92vw)',maxHeight:'85vh',padding:22,borderRadius:16,border:'1px solid var(--dsw-alias-border-l1)',boxShadow:'0 12px 48px color-mix(in srgb,var(--dsw-alias-label-primary) 13%,transparent)',textAlign:'left',fontSize:14,lineHeight:1.6,overflow:'auto',whiteSpace:'normal'}},
+      h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between'}},h('strong',{style:{fontSize:17}},title),h('button',{type:'button',style:btn,onClick:()=>dialog.current.close()},tr('关闭','Close'))),
+      h('div',{'aria-live':'polite',style:{margin:'12px 0'}},busy?tr('检查中…','Checking…'):report===false?tr('无法读取状态，请重启 DSH 后重试。','Restart DSH and try again.'):report?h(React.Fragment,null,
+        h('p',{style:{...muted,marginBottom:14}},report.id+' '+report.version+' · '+report.system+' '+report.arch+' · Node '+report.node),
+        report.checks.map(item=>h('div',{key:item.label,style:{borderTop:'1px solid var(--dsw-alias-border-l1)',padding:'10px 0'}},
+          h('div',{style:{display:'flex',justifyContent:'space-between',gap:12}},labels[item.label]||item.label,h('span',{style:{color:item.ok?'var(--dsw-alias-state-success-primary)':'var(--dsw-alias-state-warn-primary)'}},item.ok?tr('通过','OK'):tr('待处理','Check'))),
+          !item.ok?h('div',{style:muted},fixes[item.help]):null)),
+        h('p',{style:muted},tr('仅检查本机组件与路径。账号、模型调用和网络连接未测试。','Local components and paths only. Accounts, inference and network access are untested.'))):null),
+      h(ResourcePanel),h('button',{type:'button',disabled:busy,onClick:check,style:btn},tr('重新检查','Check again'))))
+}
+
 /* Code atlas client body. Build wraps this inside the module-loader factory with
    `React`, `h` and the inlined `CodeAtlas` analyzer in scope. */
+
+// The same self-contained analyzer factory runs in either realm.
+const workspaces = new Map()
+function SourceExplorer({ report, t }) {
+  const workspace=workspaces.get(report.id)
+  const [filter,searchFunctions]=useState('')
+  const [file,setFile]=useState(report.modules[0]?.path)
+  const [line,setLine]=useState(1)
+  const [scroll,setScroll]=useState(0)
+  const [diff,setDiff]=useState(false)
+  const [ai,setAi]=useState(null)
+  const [baseline,setBaseline]=useState(null)
+  const pane=useRef(null), action=useRef(0)
+  const m=report.modules.find(x=>x.path===file)
+  const functions=useMemo(()=>report.modules.flatMap(x=>x.functions.map(fn=>({...fn,path:x.path}))),[report])
+  const current=functions.filter(x=>x.path===file&&x.line<=line&&x.endLine>=line).sort((a,b)=>b.line-a.line||a.endLine-b.endLine)[0]
+  const impact=useMemo(()=>{
+    const parents=new Map()
+    for(const fn of functions)for(const id of fn.outbound||[]){
+      if(!parents.has(id))parents.set(id,[])
+      parents.get(id).push(fn)
+    }
+    const seen=new Set([current?.id]),queue=current?[current]:[],rows=[]
+    for(let i=0;i<queue.length;i++){
+      const callee=queue[i]
+      for(const fn of parents.get(callee.id)||[])if(!seen.has(fn.id)){
+        seen.add(fn.id);queue.push(fn)
+        rows.push({fn,via:callee.name,direct:callee===current})
+      }
+    }
+    return rows
+  },[functions,current])
+  const rows=useMemo(()=>{
+    const source=workspace?.files.get(file)||''
+    if(!diff)return source.split('\n')
+    const a=(baseline?.get(file)||'').split('\n'), b=source.split('\n')
+    let start=0,end=0
+    while(start<a.length&&a[start]===b[start])start++
+    while(end<Math.min(a.length,b.length)-start&&a[a.length-end-1]===b[b.length-end-1])end++
+    return [...a.slice(0,start).map(v=>'  '+v),...a.slice(start,a.length-end).map(v=>'- '+v),...b.slice(start,b.length-end).map(v=>'+ '+v),...b.slice(b.length-end).map(v=>'  '+v)]
+  },[file,diff,baseline,workspace])
+  if(!workspace)return null
+  function jump(path,n=1,compare=false){
+    action.current++; setFile(path);setLine(n);setDiff(compare);setAi(null)
+    const y=Math.max(0,n-4)*22;setScroll(y)
+    requestAnimationFrame(()=>{if(pane.current)pane.current.scrollTop=y})
+  }
+  const start=Math.max(0,Math.floor(scroll/22)-4)
+  const button=(title,click,key=title)=>h('button',{type:'button',key,className:'ca-btn',onClick:click,style:{maxWidth:'100%',overflowWrap:'anywhere',whiteSpace:'normal',height:'auto'}},title)
+  const link=fn=>button(fn.name+' · '+fn.path+':'+fn.line,()=>jump(fn.path,fn.line),fn.id)
+  const references=fn=>{
+    const caller=report.modules.find(x=>x.path===fn.path)
+    const names=[current.name,...(caller.importBindings||[]).filter(x=>x.target===file&&x.imported===current.name).map(x=>x.local)]
+    const lines=workspace.files.get(fn.path).split('\n')
+    return lines.slice(fn.line-1,fn.endLine).flatMap((v,i)=>names.some(n=>v.includes(n+'(')||v.includes(n+' ('))?[button(fn.name+' · '+fn.path+':'+(fn.line+i),()=>jump(fn.path,fn.line+i),fn.id+'-'+i)]:[])
+  }
+  const tree=(paths,level=0)=>{
+    const dirs=new Map(),leaves=[]
+    for(const path of paths){const parts=path.split('/');if(parts.length===level+1)leaves.push(path);else{const group=parts[level];if(!dirs.has(group))dirs.set(group,[]);dirs.get(group).push(path)}}
+    return [...Array.from(dirs,([key,items])=>h('details',{key,open:items.includes(file)},h('summary',{style:{cursor:'pointer',padding:4}},key),h('div',{style:{paddingLeft:10}},tree(items,level+1)))),...leaves.map(path=>h('button',{type:'button',key:path,title:path,onClick:()=>jump(path),style:{display:'block',width:'100%',padding:5,border:0,textAlign:'left',cursor:'pointer',color:'inherit',background:path===file?'var(--dsw-alias-bg-layer-2)':'transparent',overflowWrap:'anywhere'}},path.split('/').pop()))]
+  }
+  const changed=baseline?[...new Set([...baseline.keys(),...workspace.files.keys()])].filter(p=>baseline.get(p)!==workspace.files.get(p)):[]
+  async function explain(){
+    const token=++action.current
+    const code=workspace.files.get(file)
+    if(!code||!window.confirm('将所选文件发送至 DSH 当前模型进行解读？'))return
+    setAi('正在解读…')
+    try{
+      const local=CodeAtlas.analyzeSnippet(code)
+      const result=await interpretWithAi({kind:'snippet',code,language:local.language,report:local})
+      if(token===action.current)setAi(result)
+    }catch(e){if(token===action.current)setAi(e.message)}
+  }
+  return h('details',{className:'ca-card',style:{padding:14,marginBottom:14}},
+    h('summary',{style:{cursor:'pointer',fontWeight:600}},'源码与调用关系 · 复用 '+workspace.hits+' 个文件'),
+    h('input',{type:'search',value:filter,placeholder:'跨文件查找函数或路径',onChange:e=>searchFunctions(e.target.value),style:{width:'100%',marginBlock:8,padding:8,borderRadius:8,border:'1px solid var(--dsw-alias-border-l1)',color:'inherit',background:'transparent'}}),
+    filter.trim()?h('div',{style:{maxHeight:155,overflow:'auto'}},...functions.filter(f=>(f.name+' '+f.path).toLowerCase().includes(filter.trim().toLowerCase())).slice(0,60).map(f=>h('div',{key:f.id},link(f)))):null,
+    current&&!diff?h('div',null,linkOut('side-chat','讨论选中函数',()=>({name:current.name+' · '+file,text:'请解释函数 '+current.name+' 的作用和测试边界。\n'+file+':'+current.line+'\n'+rows.slice(current.line-1,current.endLine).join('\n')})),
+      linkOut('data-space','保存函数笔记',()=>({name:'函数笔记.md',text:['# '+current.name,file+':'+current.line,'调用方 '+functions.filter(f=>f.outbound.includes(current.id)).map(f=>f.name).join('、'),'调用目标 '+functions.filter(f=>current.outbound.includes(f.id)).map(f=>f.name).join('、'),'','~~~',...rows.slice(current.line-1,current.endLine),'~~~'].join('\n')}))):null,
+    h('div',{style:{display:'flex',flexWrap:'wrap',gap:10,paddingBlock:10}},h('label',null,'选择旧版 ZIP 比较 ',h('input',{type:'file',accept:'.zip',style:{maxWidth:'100%'},onChange:async e=>{
+      try{const input=await ingestFileList(e.target.files);const {cache}=await runProjectWorker({...input,cache:new Map(),hits:0});setBaseline(new Map([...cache].map(([p,f])=>[p,f.text])));jump(file)}
+      catch(error){setAi(error.message)}
+    }})),baseline?'变更 '+changed.length+' 个文件':null,...changed.map(p=>button((!baseline.has(p)?'新增 ':!workspace.files.has(p)?'删除 ':'修改 ')+p,()=>jump(p,1,true)))),
+    h('div',{style:{display:'grid',gridTemplateColumns:'minmax(90px,25%) minmax(0,1fr)',gap:10}},
+      h('nav',{style:{maxHeight:360,overflow:'auto'}},tree([...workspace.files.keys()].sort())),
+      h('div',{style:{minWidth:0}},h('strong',{style:{overflowWrap:'anywhere'}},file),
+        h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginBlock:8}},baseline?button(diff?'查看源码':'查看差异',()=>jump(file,1,!diff)):null,m?button('AI 解读此文件',explain):null),
+        h('div',{ref:pane,onScroll:e=>setScroll(e.currentTarget.scrollTop),style:{height:308,overflow:'auto',background:'var(--dsw-alias-bg-layer-1)',font:'12px/22px monospace'}},
+          h('div',{style:{height:rows.length*22,position:'relative',minWidth:'100%',width:'max-content'}},rows.slice(start,start+25).map((v,i)=>h('div',{key:start+i,onClick:()=>!diff&&setLine(start+i+1),style:{position:'absolute',top:(start+i)*22,whiteSpace:'pre',minWidth:'100%',cursor:'pointer',background:diff?(v.startsWith('+')?'#1ab65b22':v.startsWith('-')?'#ea524522':'transparent'):line===start+i+1?'var(--dsw-alias-bg-layer-2)':'transparent'}},String(start+i+1).padStart(5)+'  '+v)))))),
+    diff?h('p',null,'按首尾相同行定位变更区间，区间内旧版 '+rows.filter(x=>x.startsWith('-')).length+' 行，新版 '+rows.filter(x=>x.startsWith('+')).length+' 行。'+(m?'当前直接依赖此文件的模块有 '+(m.importedBy.join('、')||'0 个'):'文件已移除，请检查旧引用。')):null,
+    !diff&&m?h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginBlock:10}},'函数定义',...functions.filter(f=>f.path===file).map(link)):null,
+    current&&!diff?h('details',null,h('summary',null,'修改影响 · '+impact.length+' 个可能受影响的函数'),
+      h('small',null,'按静态调用关系反向查找，动态调用可能遗漏。优先验证直接调用方。'),
+      ...impact.slice(0,80).map(({fn,via,direct})=>h('div',{key:fn.id},direct?'直接 ':'经 '+via+' ',link(fn))),
+      impact.length>80?'仅显示前 80 项':null):null,
+    current&&!diff?h('div',null,h('div',null,'引用者 → ',current.name,' → 调用目标'),h('div',{style:{display:'flex',alignItems:'center',flexWrap:'wrap',gap:6}},...functions.filter(f=>f.outbound.includes(current.id)).flatMap(references),h('strong',null,' → '+current.name+' → '),...functions.filter(f=>current.outbound.includes(f.id)).map(link))):null,
+    ai?(typeof ai==='string'?h('p',null,ai):h(SnippetReportView,{report:ai,t,save:null,onReset:()=>setAi(null)})):null)
+}
+
+let parseCache=new Map()
+async function analyzeInBackground(input) {
+  const cache=new Map([...parseCache].filter(([path])=>input.files.some(f=>f.path===path||f.path.endsWith('/'+path))))
+  const payload={...input,cache,hits:0}
+  const result=await runProjectWorker(payload)
+  parseCache=new Map(result.report.modules.map(m=>[m.path,result.cache.get(m.path)]))
+  workspaces.set(result.report.id,{files:new Map(result.report.modules.map(m=>[m.path,result.cache.get(m.path)?.text||''])),hits:result.hits})
+  while(workspaces.size>2)workspaces.delete(workspaces.keys().next().value)
+  return result.report
+}
+async function runProjectWorker(input) {
+  if (typeof Worker !== 'function' || typeof URL.createObjectURL !== 'function') {
+    return {report:CodeAtlas.analyzeProject(input),cache:input.cache,hits:input.hits};
+  }
+  let worker, url, timer;
+  try {
+    const source = `const analyzer = (${createAnalyzer.toString()})();
+self.onmessage = event => self.postMessage({report:analyzer.analyzeProject(event.data),cache:event.data.cache,hits:event.data.hits});`;
+    url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    return await new Promise((resolve, reject) => {
+      worker.onmessage = event => resolve(event.data);
+      worker.onmessageerror = reject;
+      worker.onerror = event => { event.preventDefault?.(); reject(event); };
+      timer = setTimeout(() => reject(new Error('Analyzer worker timeout')), 120000);
+      worker.postMessage(input);
+    });
+  } catch {
+    // Some embedded WebViews disallow blob workers.
+    return {report:CodeAtlas.analyzeProject(input),cache:input.cache,hits:input.hits};
+  } finally {
+    clearTimeout(timer);
+    worker?.terminate();
+    if (url) URL.revokeObjectURL(url);
+  }
+}
 
 const NS = 'code-atlas.0b9e4e01';
 const PANEL_ID = 'code-atlas-0b9e4e01';
@@ -434,9 +799,9 @@ Object.assign(DICT.zh, {
   'chat.statusLocal': '本机模式',
   'chat.heroEyebrowAi': 'AI 已就绪 · 默认开启',
   'chat.heroEyebrowLocal': '本机模式 · 隐私优先',
-  'chat.heroTitle': '读懂代码，从一次对话开始。',
-  'chat.heroSub': '把项目压缩包交给它，或贴下一段代码。Code Atlas 会先梳理结构，再由 AI 讲清架构与每一行逻辑。',
-  'chat.heroSubLocal': '把项目压缩包交给它，或贴下一段代码。Code Atlas 会在这台电脑上梳理结构，逐层讲清代码逻辑。',
+  'chat.heroTitle': '选择解读方式',
+  'chat.heroSub': '导入项目查看结构和调用路径，或粘贴代码逐行解读。',
+  'chat.heroSubLocal': '在本机分析项目结构或代码片段。',
   'chat.starterProjectTitle': '解读一个项目',
   'chat.starterProjectDesc': '拖入 ZIP 或源码文件夹，看懂整体架构',
   'chat.starterSnippetTitle': '逐行解释代码',
@@ -755,6 +1120,8 @@ async function fetchAiStatus() {
 }
 
 async function interpretWithAi(payload, externalSignal) {
+  const size=payload.code?.length||payload.files?.reduce((n,f)=>n+f.text.length,0)||0
+  if(size>30000&&typeof window.confirm==='function'&&!window.confirm('原始资料约 '+size+' 字符。分段解读可能产生多次模型费用，继续？'))throw Error('已取消 AI 解读')
   const controller = new AbortController();
   const onAbort = () => { try { controller.abort(); } catch { /* ignore */ } };
   if (externalSignal) externalSignal.addEventListener('abort', onAbort, { once: true });
@@ -1390,6 +1757,7 @@ function ProjectReportView({ report, t, save, onReset }) {
   ];
 
   return h(React.Fragment, null,
+    h(SourceExplorer,{key:report.id,report,t}),
     h('section', { className: 'ca-card ca-report-top-card' },
       h('div', { className: 'ca-report-top' },
         h('div', null,
@@ -1739,7 +2107,7 @@ function LegacyCodeAtlasPage(props) {
       if (!aliveRef.current) return;
       setBusy('analyzing');
       await new Promise(resolve => setTimeout(resolve, 30));
-      let analysis = CodeAtlas.analyzeProject({
+      let analysis = await analyzeInBackground({
         files: ingested.files,
         title: ingested.title,
         sourceLabel: ingested.sourceLabel,
@@ -1938,9 +2306,9 @@ function ChatTopBar({ t, state, status, savedCount, onOpenHistory, onBack }) {
     h('div', { className: 'ca-brand' },
       h('span', { className: 'ca-brand-glyph', 'aria-hidden': true }, h(AtlasGlyph, { size: 32 })),
       h('span', { className: 'ca-brand-copy' },
-        h('span', { className: 'ca-brand-name' }, 'Code Atlas'),
-        h('span', { className: 'ca-brand-sub' }, t('chat.brandSub')))),
-    h('div', { className: 'ca-top-actions' },
+        h('span', { className: 'ca-brand-name' }, t('chat.brandSub')),
+        h('span', { className: 'ca-brand-sub' }, 'Code Atlas'))),
+    h('div', { className: 'ca-top-actions' }, h(EnvironmentCheck),
       h('span', { className: 'ca-top-status', 'data-state': state, title: statusTitle, role: 'status' },
         h('span', { className: 'ca-status-dot', 'data-state': state, 'aria-hidden': true }),
         h('span', { className: 'ca-top-status-text' }, aiConnectionText(t, state))),
@@ -2360,10 +2728,10 @@ function CodeAtlasPage(props) {
     if (next) refreshStatus();
   };
 
-  const handleFiles = async (files) => {
+  const handleFiles = async (files,localOnly=false) => {
     if (busy) return;
     const selection = selectedModel;
-    const modelName = aiEnabled && selection ? selectedModelName : '';
+    const modelName = !localOnly && aiEnabled && selection ? selectedModelName : '';
     const first = files && files[0];
     const guessedTitle = first && (first.webkitRelativePath ? String(first.webkitRelativePath).split('/')[0] : String(first.name || '').replace(/\.zip$/i, '')) || t('chat.attachmentProject');
     setNotice(null);
@@ -2379,14 +2747,14 @@ function CodeAtlasPage(props) {
       setPending(prev => prev ? { ...prev, title: ingested.title, sourceLabel: ingested.sourceLabel } : prev);
       setBusy('analyzing');
       await new Promise(resolve => setTimeout(resolve, 30));
-      let analysis = CodeAtlas.analyzeProject({
+      let analysis = await analyzeInBackground({
         files: ingested.files,
         title: ingested.title,
         sourceLabel: ingested.sourceLabel,
         warnings: ingested.warnings,
       });
       setPending(prev => prev ? { ...prev, stats: { codeFiles: analysis.stats.codeFiles, lines: analysis.stats.lines } } : prev);
-      if (aiEnabled) {
+      if (aiEnabled&&!localOnly) {
         setBusy('ai');
         await new Promise(resolve => setTimeout(resolve, 30));
         const controller = new AbortController();
@@ -2425,6 +2793,7 @@ function CodeAtlasPage(props) {
       setPending(null);
       setComposeOpen(true);
       setBusy('');
+      if(localOnly)throw error
     }
   };
 
@@ -2579,6 +2948,17 @@ function CodeAtlasPage(props) {
         onOpenHistory: () => setHistoryOpen(true), onBack,
       }),
       h('div', { className: 'ca-workspace' },
+        !inRightbar?h(LinkInbox,{caption:'本地解读并保存报告',disabled:!!busy||!savedReady,accept:async item=>{
+          const files=(item.files||[{path:item.name,text:item.text}]).map(x=>{
+            const f=new File([x.text],x.path.split('/').pop(),{type:'text/plain'})
+            Object.defineProperty(f,'webkitRelativePath',{value:'source/'+x.path})
+            return f
+          })
+          if(!item.files&&!/\.(?:[cm]?[jt]sx?|py|java|go|rs|c|h|cpp|cs|rb|php|vue|swift|kt|scala|lua|dart|sql)$/i.test(item.name)){
+            if(snippetCode&&!window.confirm('替换原有代码草稿？'))throw Error('保留原稿')
+            setSnippetCode(item.text);setComposeMode('snippet');setComposeOpen(true);setActiveKind(null);setAiEnabled(false)
+          }else await handleFiles(files,true)
+        }}):null,
         h('main', { className: 'ca-main', ref: threadRef, 'aria-label': t('chat.workspaceAria') },
           notice ? h('div', { className: 'ca-notice-wrap' }, h(Notice, { notice, t, onDismiss: () => setNotice(null) })) : null,
           body),
@@ -3193,6 +3573,27 @@ html[data-platform="darwin"] .ca-top { padding-top: calc(12px + var(--dsh-frame-
 .ca-page[data-surface="rightbar"] .ca-continue-model { margin-left: 4px; }
 .ca-page[data-surface="rightbar"] .ca-history-drawer { width: 100%; border-left: 0; }
 .ca-page[data-surface="rightbar"] .ca-history-scroll { padding: 16px 14px 22px; }
+
+.ca-page{container:atlas / inline-size;background:var(--dsw-alias-bg-base);font-size:13px}
+.ca-page .ca-chat-shell{max-width:1120px;padding-inline:clamp(16px,4cqi,44px)}
+.ca-page .ca-top{padding:22px 0 14px;flex-wrap:wrap;gap:10px}
+.ca-page .ca-brand-glyph,.ca-page .ca-hero-mark,.ca-page .ca-hero-chip{display:none}
+.ca-page .ca-brand-name{font-size:20px;font-weight:600;line-height:28px}
+.ca-page .ca-brand-sub{font-size:12px;letter-spacing:0}
+.ca-page .ca-top-btn,.ca-page .ca-top-status{height:32px;border-radius:8px;font-size:12px;box-shadow:none}
+.ca-page .ca-welcome{align-items:flex-start;width:min(100%,760px);margin:auto;text-align:left;padding:16px 0}
+.ca-page .ca-hero-title{font-size:20px;font-weight:600;letter-spacing:0;line-height:28px;margin:0}
+.ca-page .ca-hero-sub{font-size:13px;margin:6px 0 0;line-height:1.7}
+.ca-page .ca-starters{width:100%;margin-top:18px;gap:14px}
+.ca-page .ca-starter,.ca-page .ca-starter[data-active="true"]{padding:16px;border-radius:12px;box-shadow:none;transform:none;background:var(--dsw-alias-bg-base)}
+.ca-page .ca-starter[data-active="true"]{border-color:var(--ca-brand);background:color-mix(in srgb,var(--ca-brand) 5%,var(--dsw-alias-bg-base))}
+.ca-page .ca-starter:hover{background:var(--dsw-alias-bg-layer-1);transform:none}
+.ca-page .ca-composer{max-width:760px;border-radius:16px;box-shadow:none;padding:14px}
+.ca-page .ca-dock{padding:4px 0 16px}
+.ca-page .ca-code-shell,.ca-page .ca-project-drop{border-radius:10px}
+.ca-page .ca-history-drawer{border-radius:14px}
+@container atlas (max-width:630px){.ca-page .ca-starters{grid-template-columns:minmax(0,1fr);gap:8px}.ca-page .ca-top{padding-top:14px}.ca-page .ca-top-actions{flex-wrap:wrap;gap:6px}.ca-page .ca-starter{min-width:0}.ca-page .ca-compose-foot{flex-wrap:wrap}.ca-page .ca-compose-hint{display:none}}
+
 `;
 
 // On load, move any old browser-stored analyses and tombstones to the Host.
@@ -3203,6 +3604,7 @@ export function createClientPlugin() {
   return {
     inject: ['slots', 'locale', 'layout', 'sidebarRight', 'sidebarRightTabs'],
     apply(ctx) {
+        registerLinks(ctx)
       const t = ctx.locale.bind(NS);
       ctx.effect(() => ctx.locale.register(NS, DICT), 'code-atlas: dictionaries');
       ctx.effect(() => () => clearLegacyBrowserKeys(), 'code-atlas: clear legacy browser data on unload');

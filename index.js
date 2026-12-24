@@ -1,3 +1,5 @@
+import {measured,withTask} from './lib/resources.js'
+import { registerEnvironment } from './lib/environment.js'
 /**
  * Host half of Code atlas.
  *
@@ -201,6 +203,7 @@ function createRouteHandler(logger) {
 export function apply(ctx) {
   const cleanupOnUninstall = trackNativeUninstall(ctx, '@local/dsh-code-atlas');
   const handle = createRouteHandler(ctx.logger);
+  registerEnvironment(ctx,undefined,()=>({analyses:dataFile()}))
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: ROUTE,
@@ -212,7 +215,7 @@ export function apply(ctx) {
     kind: 'exact',
     path: AI_ROUTE,
     auth: 'required',
-    handler: handleAi,
+    handler: (req,...args)=>withTask(req,()=>handleAi(req,...args)),
   }), 'code-atlas: AI interpretation route');
 
   ctx.effect(() => async () => {

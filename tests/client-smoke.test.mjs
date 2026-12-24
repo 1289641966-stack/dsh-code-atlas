@@ -331,7 +331,7 @@ const rightReg = calls.registered.find(x => x.options && x.options.name === 'sid
 assert.ok(rightReg && rightReg.options.key === test.RIGHTBAR_TYPE_ID);
 const rightView = render(rightReg.component, { t, useTabInfo: () => ({ tab: { id: 'right-tab-1' } }) });
 assert.match(rightView.text, /代码全貌解读/);
-assert.match(rightView.text, /读懂代码/);
+assert.match(rightView.text, /选择解读方式/);
 assert.match(rightView.text, /逐行解释代码/);
 const rightPageProps = rightView.propsMap.get(test.CodeAtlasPage).at(-1).props;
 assert.equal(rightPageProps.inRightbar, true);

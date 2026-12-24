@@ -139,3 +139,14 @@ const p2 = analyzeProject({ files: [{ path: 'a.js', text: 'const a = 1;\n' }], t
 assert.equal(p1.id, p2.id);
 
 console.log('analyzer edge tests OK');
+
+{
+  const { analyzeProject } = await import('../src/analyzer.mjs')
+  const check = (await import('node:assert/strict')).default
+  const input = {cache:new Map(),hits:0,files:[{path:'a.js',text:'export function alpha(){ return 1 }'},{path:'b.js',text:"import {alpha} from './a.js'\nfunction beta(){return alpha()}"}]}
+  analyzeProject(input)
+  input.files[0].text='export function gamma(){return 2}'
+  const updated=analyzeProject(input)
+  check.equal(input.hits,1)
+  check.deepEqual(updated.modules,analyzeProject({files:input.files}).modules)
+}

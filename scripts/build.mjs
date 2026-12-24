@@ -40,10 +40,11 @@ lines.push("    const React = require('react');");
 lines.push('    const h = React.createElement;');
 lines.push('    const { useState, useEffect, useMemo, useRef, useCallback } = React;');
 lines.push('');
-lines.push('    const CodeAtlas = (function () {');
+lines.push('    function createAnalyzer() {');
 lines.push(indent(analyzer, 6));
 lines.push(`      return { ${analyzerExportNames.join(', ')} };`);
-lines.push('    })();');
+lines.push('    }');
+lines.push('    const CodeAtlas = createAnalyzer();');
 lines.push('');
 lines.push(indent(body, 4));
 lines.push('');
@@ -53,7 +54,14 @@ lines.push('});');
 lines.push('');
 
 const output = lines.join('\n');
-writeFileSync(path.join(root, 'client.js'), output, 'utf8');
+const target = path.join(root, 'client.js');
+if (process.argv.includes('--check')) {
+  if (readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== output.replaceAll('\r\n', '\n')) {
+    throw new Error('client.js 已过期，请运行 npm run build');
+  }
+} else {
+  writeFileSync(target, output, 'utf8');
+}
 
 // Syntax-check without executing the browser wrapper.
 try {

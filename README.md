@@ -84,3 +84,35 @@
 ## English summary
 
 Code atlas is a DSH interface plugin that turns a project archive or pasted code into a plain-Chinese code map in a conversation-first workspace. Open it from the left sidebar or from its card on the right sidebar's start screen. The welcome screen leads into a rounded dialog composer with project/code-snippet modes, a live model picker grouped by provider, an AI switch, and a clear privacy note; answers arrive as chat turns and saved readings reopen from a history drawer. **AI deep reading is on by default with the host's default model, and a different listed model can be chosen for the next run**: a local three-layer repository index keeps the structural facts (map, file relations, call paths, line numbers) and feeds an AI architecture blueprint, up to three source-backed deep-dive pages (at most two generated concurrently), and batch-by-batch line explanations. Pasted code gets an overall AI overview plus one AI explanation per submitted line. The selected provider/model is used only for that interpretation and is recorded in its report; the host default is not changed. Turning AI off keeps everything local and rule-based. With AI on, the code needed for the request is sent through DSH's configured model service to that model provider; source files are never changed, API keys are never handled by this plugin, and analyses stay on this machine. Both rule-based and AI explanations can be wrong and should be checked against the related files and original source.
+
+项目分析优先使用浏览器 Web Worker。宿主不支持后台线程时回退到原有本地分析流程。
+
+## 开发检查
+
+使用 Node.js 22.16 或 24 和 npm。在仓库根目录运行 **npm run quality** 检查清单、中英文键和打包文件，并在临时目录加载打包后的宿主入口。运行 **npm test** 执行功能测试。共享卸载逻辑和检查模板由 dsh-plugins/shared 统一维护，安装本插件无需下载索引仓库。
+
+运行 **npm run benchmark** 可检查固定工作负载下的结果和计时中位数。
+
+## 环境检查与更新
+
+点击插件中的 ⓘ 查看版本、系统架构和可用组件。检查在本地完成，不读取账号内容或测试外部网络。使用侧边聊天时可在上下文开关旁查看，邮箱从设置页进入。更新时保留 DSH 数据目录，避免先卸载再安装。
+
+## 本轮候选版
+
+在本机模式导入同一项目的新版本，展开「源码与调用关系」查看解析复用数量。点击目录、函数定义、调用者或目标跳转，长文件仅渲染可见行。选择旧版 ZIP 可比较新增、移除及修改文件，显示变更区间和直接依赖。单文件 AI 解读会另行确认发送内容。源码仅在内存保留最近两个项目，历史报告不恢复源码。沿用最多 320 个入选文件的限制。引用由静态规则推断，动态调用可能遗漏。
+
+
+## 本机数据与用量
+
+打开环境检查，展开「用量与本机备份」。启动约 30 秒后检查备份，随后每小时检查一次。距最近成功备份满 24 小时且有数据时写入新快照，自动和手动合计保留 7 份。目录为 DSH_HOME/backups/plugins/dsh-code-atlas。备份可能含私人资料，请保护目录并自行保存异机副本。恢复工具见合集仓库 recover.mjs。直接模型请求按任务、UTC 日和月控制估算用量。0 表示不限，默认关闭内容复用。内存软上限控制缓存，不能限制整个 DSH 进程。
+
+## 第七、八阶段 · 插件工作台
+
+在插件标题栏点四格按钮，或按 Ctrl / ⌘ + Shift + K，输入插件名或操作关键词，按回车打开第一个匹配项。单独安装也可用，未启用的目标会置灰。快捷键被系统或浏览器占用时请使用按钮。
+
+转交前可预览来源、文件名和大小，目标页再次确认。每个窗口暂存一份，最多 12 MiB，2 分钟后、刷新窗口或卸载来源或目标插件时失效。可在工作台丢弃或重新打开目标页。转交使用同一 DSH 窗口的内存，其他受信任的插件共享此运行环境。请勿转交敏感内容。目标页保存后按各插件的存储及备份规则处理。
+
+- 学习。视频结果展开「学习工具与双语字幕」，可搜索字幕与 OCR、选段翻译、将完整字幕转给翻译词汇本或保存学习摘录。翻译面板载入后按「批量翻译」才会发送至所选模型，可能计费。原时间轴随 SRT 转交。双语 SRT 在视频插件生成。到期自测使用近期历史词汇，显示答案后可按 1、3、14 天安排下一轮。
+- 办公。邮箱打开邮件后按需转存附件，选择自己创建的资料空间再保存。正文可送翻译。待办展开后指定本地日期和时间，可导出 30 分钟日历事件。资料空间可以合并同一空间 1 至 20 个可读文档，每份不超过 2 MiB，合计最多 30 万字符，可下载 Markdown 或批量翻译。单文件预览仅含前 32,000 字符。
+- 编程。GitHub 文件预览可交给代码全貌解读。新克隆可勾选转交源码，限 400 份、每份 256 KiB、总计 4 MiB，跳过隐藏项、链接和常见依赖目录，已有目录请手动导入。首次接收使用本地静态分析。可按函数名或路径搜索、定位调用方、查看修改影响、存函数笔记或送到侧聊草稿。静态分析可能遗漏动态调用。
+- 侧聊。请从普通主对话开启，DSH 不支持从一个侧聊再次分叉。接收时若启用项目记忆，会检查目标会话的项目范围和恢复锁。未启用时提示用户确认。加入草稿不会自动发送。可从「上下文与草稿」转交回复摘录。项目记忆页提供共享检查，列出项目和会话分享状态。手动转交不改变任何项目的记忆授权。

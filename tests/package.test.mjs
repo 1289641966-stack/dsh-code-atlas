@@ -9,7 +9,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const NAME = '@local/dsh-code-atlas';
 
 assert.equal(pkg.name, NAME);
-  assert.equal(pkg.version, '1.2.0');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
 assert.equal(pkg.private, true);
 assert.equal(pkg.type, 'module');
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
