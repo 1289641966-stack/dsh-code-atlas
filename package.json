@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-code-atlas",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "type": "module",
   "description": "Code atlas: a local, plain-Chinese code-reading tool with a project overview map, module list, key functions, call paths, design intent, and line-by-line snippet explanations.",
